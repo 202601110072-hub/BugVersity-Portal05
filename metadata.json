@@ -1,0 +1,6 @@
+{
+  "name": "MIT-AOE Student Portal: Parody Edition",
+  "description": "Unofficial hackathon parody ragebait campus portal in 3D with REGISTRAR-9000, lying navigation, decoy chaos, mirrored notices, and three solvable boss gates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

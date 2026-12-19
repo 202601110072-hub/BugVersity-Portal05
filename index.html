@@ -1,0 +1,4162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIT-AOE Student Portal: Parody Edition</title>
+  <meta name="description" content="Unofficial hackathon parody ragebait campus portal in 3D with REGISTRAR-9000, lying navigation, decoy chaos, mirrored notices, and three solvable boss gates." />
+  <meta property="og:title" content="MIT-AOE Student Portal: Parody Edition" />
+  <meta property="og:description" content="Unofficial hackathon parody ragebait campus portal in 3D with REGISTRAR-9000, lying navigation, decoy chaos, mirrored notices, and three solvable boss gates." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-abyss: #050811;
+      --bg-deep: #09101f;
+      --glass-strong: rgba(8, 14, 28, 0.90);
+      --glass-panel: rgba(11, 18, 34, 0.84);
+      --glass-soft: rgba(15, 24, 44, 0.72);
+      --border-hairline: rgba(148, 197, 255, 0.16);
+      --border-cyan: rgba(34, 211, 238, 0.42);
+      --border-saffron: rgba(255, 153, 51, 0.45);
+      --cyan: #22d3ee;
+      --cyan-bright: #67e8f9;
+      --cyan-glow: rgba(34, 211, 238, 0.28);
+      --saffron: #ff9933;
+      --saffron-bright: #ffb366;
+      --saffron-glow: rgba(255, 153, 51, 0.28);
+      --crimson: #f43f5e;
+      --crimson-glow: rgba(244, 63, 94, 0.32);
+      --emerald: #34d399;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --font-display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --rage-accent: #22d3ee;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-abyss);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.006em;
+    }
+
+    body.shake {
+      animation: microShake 0.28s linear;
+    }
+
+    @keyframes microShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-4px, 2px, 0); }
+      40% { transform: translate3d(4px, -2px, 0); }
+      60% { transform: translate3d(-3px, -1px, 0); }
+      80% { transform: translate3d(3px, 1px, 0); }
+    }
+
+    body.glitch-storm .app-shell {
+      animation: glitchStorm 0.55s steps(4) 2;
+    }
+
+    @keyframes glitchStorm {
+      0% { filter: hue-rotate(0deg) contrast(1); transform: translate3d(0, 0, 0); }
+      25% { filter: hue-rotate(38deg) contrast(1.18); transform: translate3d(-5px, 2px, 0); }
+      50% { filter: hue-rotate(-32deg) contrast(1.22); transform: translate3d(5px, -3px, 0); }
+      75% { filter: hue-rotate(18deg) contrast(1.1); transform: translate3d(-2px, 1px, 0); }
+      100% { filter: hue-rotate(0deg) contrast(1); transform: translate3d(0, 0, 0); }
+    }
+
+    /* Accessible Focus */
+    :focus-visible {
+      outline: 2px solid var(--cyan-bright);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Full-bleed 3D / Fallback Scene Layers */
+    #scene-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 42%, #0e1c36 0%, #060a14 68%, #03050a 100%);
+    }
+
+    #scene-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #spark-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Film Grain + Scanlines + Red Glitch Flash */
+    .fx-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .fx-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.018) 0px,
+        rgba(255, 255, 255, 0.018) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.55;
+    }
+
+    .fx-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 42%, rgba(2, 5, 12, 0.72) 100%);
+    }
+
+    #glitch-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(120deg, rgba(244, 63, 94, 0.24), transparent 45%, rgba(34, 211, 238, 0.12));
+      transition: opacity 0.22s ease;
+    }
+
+    #glitch-flash.active {
+      opacity: 1;
+    }
+
+    /* Cursor Trail */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 80;
+      background: var(--rage-accent);
+      box-shadow: 0 0 10px var(--rage-accent);
+      transform: translate3d(-100px, -100px, 0);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    /* Boot Sequence Overlay */
+    #boot-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: radial-gradient(circle at 50% 45%, #0c1730 0%, #04070f 75%);
+      transition: opacity 0.55s var(--ease-out), visibility 0.55s;
+    }
+
+    #boot-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-logo {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 0 26px rgba(34, 211, 238, 0.35));
+    }
+
+    .boot-stroke {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawStroke 1.15s var(--ease-out) forwards;
+    }
+
+    .boot-stroke-delay {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: drawStroke 1.15s 0.18s var(--ease-out) forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .boot-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: center;
+      margin: 0;
+    }
+
+    .boot-sub {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--cyan-bright);
+      letter-spacing: 0.04em;
+      margin: 0;
+      min-height: 1.4em;
+    }
+
+    .boot-bar-track {
+      width: min(320px, 78vw);
+      height: 4px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .boot-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--saffron));
+      border-radius: 99px;
+      transition: width 0.25s linear;
+    }
+
+    /* Main Application Shell */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar (Clean 3-zone) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(6, 10, 20, 0.90);
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .lying-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.87rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 40px;
+      transition: color 0.16s, border-color 0.16s, background 0.16s, transform 0.16s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      border-color: rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.08);
+    }
+
+    .nav-tab.is-current-label {
+      color: var(--cyan-bright);
+      border-bottom: 2px solid var(--cyan);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Plain readable link buttons (real controls!) */
+    .plain-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 6px 8px;
+      color: var(--cyan-bright);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(103, 232, 249, 0.45);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s, text-decoration-color 0.15s;
+    }
+
+    .plain-link:hover {
+      color: #ffffff;
+      text-decoration-color: var(--saffron-bright);
+    }
+
+    .plain-btn {
+      appearance: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 40px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+
+    .plain-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    .plain-btn.reset-btn {
+      border-color: rgba(255, 153, 51, 0.42);
+      color: var(--saffron-bright);
+    }
+
+    .plain-btn.reset-btn:hover {
+      background: rgba(255, 153, 51, 0.14);
+      border-color: var(--saffron);
+    }
+
+    /* Secondary Utility Strip (Back, Home, Fake Breadcrumb, Skip Gem) */
+    .utility-strip {
+      max-width: 1220px;
+      width: 100%;
+      margin: 14px auto 0;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fake-breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      background: transparent;
+      border: none;
+    }
+
+    .fake-breadcrumb:hover {
+      color: var(--text-secondary);
+    }
+
+    /* Shiny Chrome Gem Decoy Buttons (intentionally irresistible!) */
+    .gem-btn {
+      position: relative;
+      overflow: hidden;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 10px 22px;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #04101a;
+      cursor: pointer;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 28%, #f8fafc 50%, #ff9933 76%, #fbbf24 100%);
+      box-shadow:
+        0 8px 26px rgba(34, 211, 238, 0.36),
+        0 2px 12px rgba(255, 153, 51, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(4, 16, 26, 0.28);
+      animation: gemBob 2.6s ease-in-out infinite;
+      transition: transform 0.16s var(--ease-out), box-shadow 0.2s;
+    }
+
+    .gem-btn.gem-compact {
+      padding: 7px 15px;
+      min-height: 36px;
+      font-size: 0.76rem;
+    }
+
+    .gem-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+      transform: translateX(-160%) skewX(-20deg);
+      animation: shineSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .gem-btn:hover {
+      box-shadow:
+        0 12px 34px rgba(34, 211, 238, 0.52),
+        0 4px 16px rgba(255, 153, 51, 0.42),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .gem-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    @keyframes gemBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes shineSweep {
+      0%, 60% { transform: translateX(-160%) skewX(-20deg); }
+      100% { transform: translateX(340%) skewX(-20deg); }
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      max-width: 1220px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 0 24px 104px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 22px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .view-stage {
+      min-width: 0;
+    }
+
+    .glass-panel {
+      background: var(--glass-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: panelEnter 0.38s var(--ease-out);
+    }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan-bright);
+      letter-spacing: 0.04em;
+      margin: 0 0 8px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      text-wrap: balance;
+      line-height: 1.2;
+    }
+
+    .view-title {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .view-lead {
+      color: var(--text-secondary);
+      margin: 0 0 20px;
+      max-width: 66ch;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 18px;
+    }
+
+    .meta-line strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .sep {
+      color: rgba(148, 163, 184, 0.45);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 22px 0;
+    }
+
+    /* Home Grid */
+    .decoy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .info-block {
+      padding: 16px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    /* Fake Progress Bar (stalls at 99% and restarts) */
+    .fake-loader {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(5, 10, 20, 0.65);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .fake-loader-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--saffron));
+      border-radius: 99px;
+      transition: width 0.22s linear;
+    }
+
+    /* Timetable */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table.portal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.portal-table th,
+    table.portal-table td {
+      padding: 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    table.portal-table th {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    table.portal-table td.highlight-slot {
+      color: var(--saffron-bright);
+    }
+
+    /* Notices Maze */
+    .notice-card {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .notice-card:first-of-type {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .notice-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan-bright);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .notice-body {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .clue-line {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan-bright);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .maze-controls {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .mirror-arrows {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .arrow-btn {
+      appearance: none;
+      background: rgba(15, 24, 44, 0.9);
+      border: 1px solid rgba(148, 197, 255, 0.35);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      min-width: 52px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.16s, background 0.16s;
+    }
+
+    .arrow-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .mirror-caption {
+      font-size: 0.78rem;
+      color: var(--saffron-bright);
+      font-family: var(--font-mono);
+      margin-top: 8px;
+    }
+
+    /* Hall Ticket Holographic 3D Card */
+    .ticket-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .holo-stage {
+      perspective: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .holo-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      padding: 20px;
+      background: linear-gradient(138deg, #0b162c 0%, #101f3d 48%, #0a1428 100%);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 36px rgba(34, 211, 238, 0.18);
+      transform-style: preserve-3d;
+      transition: transform 0.16s var(--ease-out), box-shadow 0.25s;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .holo-card.celebrate {
+      animation: ticketSpin 1.35s var(--ease-out) forwards;
+    }
+
+    @keyframes ticketSpin {
+      0% { transform: perspective(1100px) rotateY(0deg) scale(1); }
+      55% { transform: perspective(1100px) rotateY(220deg) scale(1.06); box-shadow: 0 0 60px rgba(34, 211, 238, 0.55), 0 0 80px rgba(255, 153, 51, 0.45); }
+      100% { transform: perspective(1100px) rotateY(360deg) scale(1); box-shadow: 0 0 42px rgba(34, 211, 238, 0.35), 0 0 50px rgba(255, 153, 51, 0.25); }
+    }
+
+    .holo-shimmer {
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(34, 211, 238, 0.18) 44%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 153, 51, 0.22) 56%,
+        transparent 66%
+      );
+      transform: translate3d(var(--holo-x, -18%), var(--holo-y, 0%), 0);
+      mix-blend-mode: screen;
+      transition: transform 0.12s linear;
+    }
+
+    .holo-strip {
+      position: relative;
+      z-index: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--cyan), #f8fafc, var(--saffron), var(--cyan));
+      margin-bottom: 14px;
+    }
+
+    .holo-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .holo-org {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .holo-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--saffron-bright);
+    }
+
+    .holo-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .holo-fields {
+      display: grid;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .holo-fields dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .holo-fields dd {
+      margin: 0;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .holo-qr {
+      width: 78px;
+      height: 78px;
+      padding: 5px;
+      background: #f8fafc;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .holo-foot {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 197, 255, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Boss Gates */
+    .gates-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .gate-progress-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .gate-progress-line .done {
+      color: var(--emerald);
+    }
+
+    .gate-progress-line .current {
+      color: var(--cyan-bright);
+      font-weight: 600;
+    }
+
+    .gate-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 11, 22, 0.78);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .gate-card.active-gate {
+      border-color: var(--border-cyan);
+    }
+
+    .gate-card.cleared-gate {
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+
+    .gate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .gate-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .gate-state {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .gate-state.cleared {
+      color: var(--emerald);
+    }
+
+    .gate-caption {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+    }
+
+    /* Gate A: Dodge Arena */
+    .dodge-arena {
+      position: relative;
+      height: 156px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(103, 232, 249, 0.28);
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.06), rgba(4, 8, 16, 0.65));
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .dodge-target-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .dodge-ring {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      transform: rotate(-90deg);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .dodge-ring.show {
+      opacity: 1;
+    }
+
+    .dodge-btn {
+      appearance: none;
+      padding: 12px 18px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--cyan);
+      background: rgba(14, 116, 144, 0.35);
+      color: #f8fafc;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .dodge-btn:hover {
+      background: rgba(34, 211, 238, 0.26);
+    }
+
+    /* Gate B: Paperwork */
+    .paperwork-step {
+      display: none;
+    }
+
+    .paperwork-step.active {
+      display: block;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      text-align: left;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 24, 44, 0.8);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .portal-input {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 197, 255, 0.34);
+      background: rgba(4, 9, 18, 0.92);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .slow-slider {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .gate-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--saffron-bright);
+      min-height: 1.3em;
+      margin-top: 8px;
+    }
+
+    /* Success Summary Card */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 12, 24, 0.8);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan-bright);
+    }
+
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Right Side Column: REGISTRAR-9000 + Rage Meter + Admin Cube */
+    .rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 78px;
+    }
+
+    .terminal-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.54);
+    }
+
+    .terminal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 10px;
+    }
+
+    .terminal-name {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+    }
+
+    .terminal-tier {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--rage-accent);
+      font-weight: 600;
+    }
+
+    .terminal-body {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      min-height: 76px;
+      margin: 0;
+    }
+
+    .terminal-body.glitching {
+      text-shadow: -2px 0 rgba(244, 63, 94, 0.75), 2px 0 rgba(34, 211, 238, 0.75);
+    }
+
+    .caret {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      background: var(--rage-accent);
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blinkCaret 0.9s steps(1) infinite;
+    }
+
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* 3D-Shaded Rage Meter Gauge */
+    .rage-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    .rage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rage-svg {
+      width: 112px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .rage-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rage-score {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--rage-accent);
+      line-height: 1.1;
+    }
+
+    .rage-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Draggable 3D Admin Cube */
+    .cube-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px 16px;
+    }
+
+    .cube-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .cube-stage {
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 620px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .cube-stage:active {
+      cursor: grabbing;
+    }
+
+    .admin-cube {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(28deg);
+      transition: transform 0.08s linear;
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: linear-gradient(145deg, rgba(10, 22, 44, 0.9), rgba(20, 34, 62, 0.85));
+      box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      backface-visibility: visible;
+    }
+
+    .cube-face span {
+      font-size: 0.58rem;
+      color: var(--saffron-bright);
+      margin-bottom: 2px;
+    }
+
+    .cube-face.f-front  { transform: translateZ(44px); }
+    .cube-face.f-back   { transform: rotateY(180deg) translateZ(44px); }
+    .cube-face.f-right  { transform: rotateY(90deg) translateZ(44px); }
+    .cube-face.f-left   { transform: rotateY(-90deg) translateZ(44px); }
+    .cube-face.f-top    { transform: rotateX(90deg) translateZ(44px); border-color: rgba(255, 153, 51, 0.5); }
+    .cube-face.f-bottom { transform: rotateX(-90deg) translateZ(44px); border-color: rgba(255, 153, 51, 0.5); }
+
+    /* Collapsible Judge's Guide */
+    .guide-wrap {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto 22px;
+      padding: 0 24px;
+    }
+
+    details.judges-guide {
+      background: var(--glass-strong);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+    }
+
+    details.judges-guide summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--saffron-bright);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+
+    details.judges-guide summary::-webkit-details-marker { display: none; }
+
+    .guide-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+    }
+
+    .guide-content h4 {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      margin: 0 0 4px;
+      color: var(--cyan-bright);
+    }
+
+    .guide-content p {
+      margin: 0;
+    }
+
+    .cheat-box {
+      grid-column: 1 / -1;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 153, 51, 0.1);
+      border: 1px solid rgba(255, 153, 51, 0.35);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    /* Single Popup Slot (Max 1 extra fake popup at a time!) */
+    #popup-slot {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 45;
+      max-width: min(370px, calc(100vw - 110px));
+    }
+
+    .fake-popup {
+      background: rgba(8, 13, 26, 0.96);
+      border: 1px solid var(--border-saffron);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      animation: panelEnter 0.25s var(--ease-out);
+    }
+
+    .fake-popup-title {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--saffron-bright);
+    }
+
+    .fake-popup-text {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+    }
+
+    .fake-popup-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Chatbot Bubble & Drawer */
+    .chatbot-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 46;
+      appearance: none;
+      background: rgba(8, 14, 28, 0.95);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-bright);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .chatbot-fab:hover {
+      background: rgba(16, 30, 56, 0.98);
+    }
+
+    .chatbot-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 74px;
+      z-index: 47;
+      width: min(330px, calc(100vw - 40px));
+      background: rgba(7, 12, 24, 0.97);
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.68);
+      display: none;
+    }
+
+    .chatbot-drawer.open {
+      display: block;
+      animation: panelEnter 0.22s var(--ease-out);
+    }
+
+    .chat-log {
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+      padding-right: 4px;
+    }
+
+    .chat-msg {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      background: rgba(15, 24, 44, 0.88);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .chat-msg.honest {
+      border-color: var(--emerald);
+      color: #d1fae5;
+      background: rgba(6, 78, 59, 0.45);
+    }
+
+    /* Gate C: Mirror Confirm Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 6, 14, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: panelEnter 0.2s var(--ease-out);
+    }
+
+    .modal-card {
+      max-width: 440px;
+      width: 100%;
+      background: #0a1224;
+      border: 1px solid var(--border-cyan);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-caption {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--saffron-bright);
+      margin: 10px 0 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(5, 8, 16, 0.92);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding-bottom: 112px;
+      }
+      .rail {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .terminal-card {
+        grid-column: 1 / -1;
+      }
+      .ticket-layout {
+        grid-template-columns: 1fr;
+      }
+      .info-grid,
+      .summary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .guide-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .brand-text {
+        font-size: 0.86rem;
+      }
+      .utility-strip, .workspace, .guide-wrap {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .glass-panel {
+        padding: 18px;
+      }
+      .rail {
+        grid-template-columns: 1fr;
+      }
+      .summary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .nav-tab, .plain-btn, .plain-link, .arrow-btn, .choice-btn, .dodge-btn {
+        min-height: 44px;
+      }
+      #popup-slot {
+        left: 12px;
+        right: 12px;
+        bottom: 72px;
+        max-width: none;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .fx-grain, .fx-scanlines, .cursor-dot {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D / Fallback Background -->
+  <div id="scene-wrap" aria-hidden="true"></div>
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+  <div class="fx-grain" aria-hidden="true"></div>
+  <div class="fx-scanlines" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div id="glitch-flash" aria-hidden="true"></div>
+
+  <!-- Cursor Trail -->
+  <div id="trail-pool" aria-hidden="true"></div>
+
+  <!-- Boot Sequence Overlay -->
+  <div id="boot-overlay" role="status" aria-live="polite">
+    <svg class="boot-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="aoeGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#22d3ee" />
+          <stop offset="100%" stop-color="#ff9933" />
+        </linearGradient>
+      </defs>
+      <polygon class="boot-stroke" points="60,8 108,34 108,86 60,112 12,86 12,34" stroke="url(#aoeGrad)" stroke-width="4" fill="rgba(10,18,36,0.75)" />
+      <path class="boot-stroke-delay" d="M26 78 L42 38 L58 78 M32 65 H52" stroke="#67e8f9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle class="boot-stroke-delay" cx="69" cy="58" r="11" stroke="#f8fafc" stroke-width="4" />
+      <path class="boot-stroke-delay" d="M98 40 H86 V76 H98 M86 58 H96" stroke="#ff9933" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <h1 class="boot-title">MIT-AOE Student Portal: Parody Edition</h1>
+    <p class="boot-sub" id="boot-status">Initializing bureaucracy...</p>
+    <div class="boot-bar-track"><div class="boot-bar-fill" id="boot-bar"></div></div>
+    <button type="button" class="plain-link" id="skip-boot-btn">Skip intro</button>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <a href="#top" class="brand-lockup" id="brand-link" aria-label="MIT-AOE Student Portal Parody Edition">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="markG" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#ff9933" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" stroke="url(#markG)" stroke-width="3" fill="#091124" />
+          <path d="M15 41 L23 22 L31 41 M18 35 H28" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="37" cy="31.5" r="5.5" stroke="#f8fafc" stroke-width="2.4" />
+          <path d="M51 23 H45 V40 H51 M45 31.5 H50" stroke="#ff9933" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-text">MIT-AOE Parody Portal</span>
+      </a>
+
+      <nav class="lying-nav" aria-label="Primary portal navigation">
+        <button type="button" class="nav-tab" data-leaving="home" aria-label="Tab labeled Home">Home</button>
+        <button type="button" class="nav-tab" data-leaving="timetable" aria-label="Tab labeled Timetable">Timetable</button>
+        <button type="button" class="nav-tab" data-leaving="notices" aria-label="Tab labeled Notices">Notices</button>
+        <button type="button" class="nav-tab" data-leaving="hallticket" aria-label="Tab labeled Hall Ticket">Hall Ticket</button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="plain-btn reset-btn" id="reset-portal-btn" aria-label="Reset Portal to beginning">Reset Portal</button>
+      </div>
+    </header>
+
+    <!-- Utility Strip -->
+    <div class="utility-strip">
+      <div class="utility-left">
+        <button type="button" class="plain-btn" id="back-btn" aria-label="Back button">← Back</button>
+        <button type="button" class="plain-btn" id="home-btn" aria-label="Home button">⌂ Home</button>
+        <button type="button" class="fake-breadcrumb" id="fake-breadcrumb" aria-label="Decorative breadcrumb">
+          Portal / Alandi / Student / Definitely Real / <span id="crumb-current">Home</span>
+        </button>
+      </div>
+      <button type="button" class="gem-btn gem-compact" data-decoy="skip-nav" aria-label="Fake skip navigation gem">Skip navigation</button>
+    </div>
+
+    <!-- Main Content Workspace -->
+    <main class="workspace" id="main-content">
+      <div class="view-stage">
+        <!-- HOME VIEW -->
+        <section class="glass-panel view-panel active" id="view-home" aria-labelledby="home-heading">
+          <p class="kicker">Academic Year 2026–27 · Parody Desk</p>
+          <h1 class="view-title" id="home-heading">MIT-AOE Student Portal: Parody Edition</h1>
+          <div class="meta-line">
+            <span>Student: <strong>Aarav Demo</strong></span>
+            <span class="sep">·</span>
+            <span>Roll No: <strong>AOE-DEMO-0000</strong></span>
+            <span class="sep">·</span>
+            <span>Current Desk: <strong id="current-view-label">Home</strong></span>
+          </div>
+          <p class="view-lead">
+            Welcome to the administrative labyrinth. Your fictional exam Hall Ticket is somewhere inside this portal, protected by polite bureaucracy, suspiciously shiny buttons, and navigation tabs that name the page you are <em>leaving</em>.
+          </p>
+
+          <div class="decoy-row">
+            <button type="button" class="gem-btn" data-decoy="download-home">DOWNLOAD NOW</button>
+            <button type="button" class="gem-btn" data-decoy="verified-home">VERIFIED ✔</button>
+            <button type="button" class="gem-btn" data-decoy="next-home">NEXT</button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-block">
+              <div class="info-label">Attendance (Fictional)</div>
+              <div class="info-value">74.99%</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Canteen Chai Queue</div>
+              <div class="info-value">18 min</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Alandi Shuttle ETA</div>
+              <div class="info-value">Soon-ish</div>
+            </div>
+          </div>
+
+          <div class="fake-loader" aria-live="off">
+            <div class="fake-loader-head">
+              <span id="fake-loader-msg">Synchronizing imaginary files...</span>
+              <span id="fake-loader-pct">12%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="fake-loader-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIMETABLE VIEW -->
+        <section class="glass-panel view-panel" id="view-timetable" aria-labelledby="timetable-heading">
+          <p class="kicker">Schedule Desk · Fictional Semester VI</p>
+          <h2 class="view-title" id="timetable-heading">Weekly Lecture Timetable</h2>
+          <div class="meta-line">
+            <span>Aarav Demo</span>
+            <span class="sep">·</span>
+            <span>AOE-DEMO-0000</span>
+            <span class="sep">·</span>
+            <span>1:00 PM – 4:00 PM Bureaucratic Lull Active</span>
+          </div>
+          <p class="view-lead">
+            Every room number drifts gently toward Room B-404. If you came here by clicking <strong>⌂ Home</strong>, congratulations — you have discovered one of the portal’s core policies.
+          </p>
+
+          <div class="table-wrap">
+            <table class="portal-table" aria-label="Fictional weekly timetable">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>09:00 – 11:00</th>
+                  <th>11:15 – 13:00</th>
+                  <th>13:00 – 16:00</th>
+                  <th>Room</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mon</td>
+                  <td>Applied Patience Lab</td>
+                  <td>Forms &amp; Stamps I</td>
+                  <td class="highlight-slot">Registrar Nap Window</td>
+                  <td>B-404</td>
+                </tr>
+                <tr>
+                  <td>Tue</td>
+                  <td>Canteen Chai Algorithms</td>
+                  <td>Queue Theory (Live)</td>
+                  <td class="highlight-slot">Come Back Tomorrow</td>
+                  <td>C-102</td>
+                </tr>
+                <tr>
+                  <td>Wed</td>
+                  <td>Attendance Rounding 101</td>
+                  <td>Photocopy Logistics</td>
+                  <td class="highlight-slot">Lunch Extended</td>
+                  <td>A-207</td>
+                </tr>
+                <tr>
+                  <td>Thu</td>
+                  <td>Internal Marks Suspense</td>
+                  <td>Wi-Fi Dead Zone Survey</td>
+                  <td class="highlight-slot">Server Chai Break</td>
+                  <td>B-404</td>
+                </tr>
+                <tr>
+                  <td>Fri</td>
+                  <td>Alandi Bus Sprint</td>
+                  <td>Cover Sheet Formatting</td>
+                  <td class="highlight-slot">Hall Ticket Rumors</td>
+                  <td>D-303</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="decoy-row" style="margin-top: 22px;">
+            <button type="button" class="gem-btn" data-decoy="download-tt">DOWNLOAD NOW</button>
+            <button type="button" class="gem-btn" data-decoy="verified-tt">VERIFIED ✔</button>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">
+            Clue: Want the Notices? Leave <strong>Timetable</strong>. Want the Hall Ticket directly? Leave <strong>Notices</strong>.
+          </p>
+        </section>
+
+        <!-- NOTICES MAZE VIEW -->
+        <section class="glass-panel view-panel" id="view-notices" aria-labelledby="notices-heading">
+          <p class="kicker" id="notices-page-kicker">Notice Archive · Page 1 of 4</p>
+          <h2 class="view-title" id="notices-heading">Circulars &amp; Mini-Page Maze</h2>
+          <p class="view-lead">
+            Eight fictional campus circulars sit inside four mirrored pages. Read carefully — Gate B will ask which circular does <strong>not</strong> exist here.
+          </p>
+
+          <div id="notices-list"></div>
+          <div class="clue-line" id="notices-clue"></div>
+
+          <div class="maze-controls">
+            <div>
+              <div class="mirror-arrows">
+                <button type="button" class="arrow-btn" id="notice-next-btn" aria-label="Next page (arrows are mirrored)">◀</button>
+                <span style="font-family: var(--font-mono); font-size: 0.84rem; font-variant-numeric: tabular-nums;" id="notice-page-label">1 / 4</span>
+                <button type="button" class="arrow-btn" id="notice-prev-btn" aria-label="Previous page (arrows are mirrored)">▶</button>
+                <button type="button" class="gem-btn gem-compact" data-decoy="fake-next-maze">Next →</button>
+              </div>
+              <div class="mirror-caption">Arrows are mirrored here.</div>
+            </div>
+
+            <div id="notice-final-link-wrap" style="display: none;">
+              <button type="button" class="plain-link" id="open-hall-ticket-link">Open Hall Ticket</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALL TICKET VIEW -->
+        <section class="glass-panel view-panel" id="view-hallticket" aria-labelledby="ht-heading">
+          <p class="kicker">Final Desk · Three Deterministic Gates</p>
+          <h2 class="view-title" id="ht-heading">Hall Ticket Clearance</h2>
+          <p class="view-lead">
+            Your fictional MIT-AOE Parody Hall Ticket is right here. Clear Gates A, B, and C below to trigger the real file download.
+          </p>
+
+          <div class="ticket-layout">
+            <!-- Holographic 3D Hall Ticket Card -->
+            <div class="holo-stage">
+              <div class="holo-card" id="holo-card" tabindex="0" aria-label="Interactive 3D holographic Hall Ticket for Aarav Demo, Roll No AOE-DEMO-0000">
+                <div class="holo-shimmer" id="holo-shimmer"></div>
+                <div class="holo-strip"></div>
+                <div class="holo-head">
+                  <div>
+                    <div class="holo-org">MIT-AOE Parody Edition</div>
+                    <div class="holo-sub">Fictional Examination Admit Card</div>
+                  </div>
+                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" stroke="#67e8f9" stroke-width="3" fill="#081226" />
+                    <text x="32" y="38" text-anchor="middle" fill="#ff9933" font-family="Sora, sans-serif" font-weight="700" font-size="16">AOE</text>
+                  </svg>
+                </div>
+                <div class="holo-body">
+                  <dl class="holo-fields">
+                    <div><dt>STUDENT</dt><dd>Aarav Demo</dd></div>
+                    <div><dt>ROLL NO.</dt><dd>AOE-DEMO-0000</dd></div>
+                    <div><dt>HALL / SEAT</dt><dd>B-404 · Seat 42-C</dd></div>
+                  </dl>
+                  <div class="holo-qr" id="fake-qr" aria-label="Decorative fake QR code"></div>
+                </div>
+                <div class="holo-foot">
+                  <span>Semester VI (Demo)</span>
+                  <span>Parody Only</span>
+                </div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted);">
+                Move cursor across the card to tilt hologram.
+              </div>
+              <div class="decoy-row" style="justify-content: center; margin-top: 4px;">
+                <button type="button" class="gem-btn gem-compact" data-decoy="download-ht-gem">DOWNLOAD NOW</button>
+                <button type="button" class="gem-btn gem-compact" data-decoy="verified-ht-gem">VERIFIED ✔</button>
+              </div>
+            </div>
+
+            <!-- Boss Gates A, B, C -->
+            <div class="gates-box">
+              <div class="gate-progress-line" id="gate-progress-line">
+                <span class="current" id="gp-a">Gate A: Dodge</span>
+                <span class="sep">·</span>
+                <span id="gp-b">Gate B: Paperwork</span>
+                <span class="sep">·</span>
+                <span id="gp-c">Gate C: Mirror</span>
+              </div>
+
+              <!-- Gate A -->
+              <div class="gate-card active-gate" id="gate-a-card">
+                <div class="gate-header">
+                  <h3 class="gate-title">Gate A: The Dodge</h3>
+                  <span class="gate-state" id="gate-a-state">Locked</span>
+                </div>
+                <p class="gate-caption" id="gate-a-caption">
+                  The button slides away if approached quickly. Move slowly, or hold steady / long-press for 1.5 s.
+                </p>
+                <div class="dodge-arena" id="dodge-arena">
+                  <div class="dodge-target-wrap" id="dodge-wrap">
+                    <svg class="dodge-ring" id="dodge-ring" viewBox="0 0 72 72" aria-hidden="true">
+                      <circle cx="36" cy="36" r="32" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="4" />
+                      <circle id="dodge-ring-progress" cx="36" cy="36" r="32" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="201.06" stroke-dashoffset="201.06" stroke-linecap="round" />
+                    </svg>
+                    <button type="button" class="dodge-btn" id="gate-a-btn" aria-label="Download Hall Ticket button. Move slowly or hold 1.5 seconds to unlock Gate A.">
+                      Download Hall Ticket
+                    </button>
+                  </div>
+                </div>
+                <div class="gate-feedback" id="gate-a-feedback" aria-live="polite"></div>
+              </div>
+
+              <!-- Gate B -->
+              <div class="gate-card" id="gate-b-card" style="display: none;">
+                <div class="gate-header">
+                  <h3 class="gate-title">Gate B: Paperwork</h3>
+                  <span class="gate-state" id="gate-b-state">Step 1 of 3</span>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="paperwork-step active" id="pw-step-1">
+                  <p class="gate-caption">Select the notice you did <strong>NOT</strong> read in the Notices maze:</p>
+                  <div class="choice-list" id="pw-choices">
+                    <button type="button" class="choice-btn" data-notice-choice="real1">Alandi Bus Shuttle Revised Schedule</button>
+                    <button type="button" class="choice-btn" data-notice-choice="real2">Canteen Chai Token Digitalization Pilot</button>
+                    <button type="button" class="choice-btn" data-notice-choice="fake">Circular 99: Free Samosas &amp; 100% Attendance Waiver</button>
+                    <button type="button" class="choice-btn" data-notice-choice="real4">Internal Assessment Attendance Buffer Memo</button>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="paperwork-step" id="pw-step-2">
+                  <p class="gate-caption">Type the roll number (<strong>AOE-DEMO-0000</strong>) completely backwards:</p>
+                  <label for="reverse-roll-input" class="sr-only">Reversed roll number</label>
+                  <input type="text" id="reverse-roll-input" class="portal-input" placeholder="0000-..." autocomplete="off" />
+                  <button type="button" class="plain-btn" id="verify-roll-btn">Verify Roll Number</button>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="paperwork-step" id="pw-step-3">
+                  <p class="gate-caption">Drag the verification slider <strong>slowly</strong> to 100%. Rushing resets it to 0%.</p>
+                  <label for="slow-slider" class="sr-only">Slow verification slider</label>
+                  <input type="range" min="0" max="100" value="0" id="slow-slider" class="slow-slider" />
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">
+                    <span id="slider-pct">0%</span>
+                    <span id="slider-pace">Pace: Ready</span>
+                  </div>
+                </div>
+
+                <div class="gate-feedback" id="gate-b-feedback" aria-live="polite"></div>
+              </div>
+
+              <!-- Gate C Trigger Card -->
+              <div class="gate-card" id="gate-c-card" style="display: none;">
+                <div class="gate-header">
+                  <h3 class="gate-title">Gate C: Mirror Confirm</h3>
+                  <span class="gate-state" id="gate-c-state">Ready</span>
+                </div>
+                <p class="gate-caption">Paperwork accepted. Open the final confirmation dialog to release your Hall Ticket file.</p>
+                <button type="button" class="plain-btn" id="open-mirror-modal-btn" style="border-color: var(--cyan); color: var(--cyan-bright);">
+                  Proceed to Final Confirmation
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUCCESS VIEW -->
+        <section class="glass-panel view-panel" id="view-success" aria-labelledby="success-heading">
+          <p class="kicker" style="color: var(--emerald);">Clearance Granted · File Downloaded</p>
+          <h2 class="view-title" id="success-heading">You Outlasted REGISTRAR-9000</h2>
+          <p class="view-lead" id="success-verdict">
+            Your fictional MIT-AOE Parody Hall Ticket has been downloaded via browser Blob. Screenshot this card to prove your patience survived Alandi’s finest paperwork.
+          </p>
+
+          <div class="holo-stage" style="margin: 14px 0 8px;">
+            <div class="holo-card celebrate" id="success-holo-card" style="max-width: 390px;">
+              <div class="holo-shimmer"></div>
+              <div class="holo-strip"></div>
+              <div class="holo-head">
+                <div>
+                  <div class="holo-org">MIT-AOE Parody Edition</div>
+                  <div class="holo-sub">CLEARED · DEMO ADMIT CARD</div>
+                </div>
+                <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--emerald);">RELEASED</span>
+              </div>
+              <div class="holo-body">
+                <dl class="holo-fields">
+                  <div><dt>SURVIVOR</dt><dd>Aarav Demo</dd></div>
+                  <div><dt>ROLL NO.</dt><dd>AOE-DEMO-0000</dd></div>
+                  <div><dt>FINAL RANK</dt><dd id="summary-rank">Bureaucracy Survivor</dd></div>
+                </dl>
+                <div class="holo-qr" id="success-qr" aria-label="Decorative fake QR code"></div>
+              </div>
+              <div class="holo-foot">
+                <span>Parody Hackathon Edition</span>
+                <span>Not Official</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-stats">
+            <div class="stat-box">
+              <div class="stat-val" id="stat-detours">0</div>
+              <div class="stat-lbl">Detours Taken</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-decoys">0</div>
+              <div class="stat-lbl">Decoys Clicked</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-time">00:00</div>
+              <div class="stat-lbl">Time Wasted</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-rage">0</div>
+              <div class="stat-lbl">Frustration Survived</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <button type="button" class="plain-btn" id="redownload-html-btn" style="border-color:var(--cyan); color:var(--cyan-bright);">Download Again (.html)</button>
+            <button type="button" class="plain-btn" id="redownload-txt-btn">Download Plain Text (.txt)</button>
+            <button type="button" class="plain-link" id="replay-btn">Replay Gauntlet</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Rail: REGISTRAR-9000 + Rage Meter + Admin Cube -->
+      <aside class="rail" aria-label="Registrar terminal and navigation controls">
+        <div class="terminal-card" id="registrar-card">
+          <div class="terminal-head">
+            <span class="terminal-name">REGISTRAR-9000</span>
+            <span class="terminal-tier" id="rage-tier-label">Calm</span>
+          </div>
+          <p class="terminal-body" id="registrar-text" aria-live="polite"></p>
+        </div>
+
+        <div class="rage-card" aria-label="Rage Meter">
+          <div class="rage-row">
+            <svg class="rage-svg" viewBox="0 0 120 72" aria-hidden="true">
+              <defs>
+                <linearGradient id="rageArcGrad" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="55%" stop-color="#ff9933" />
+                  <stop offset="100%" stop-color="#f43f5e" />
+                </linearGradient>
+              </defs>
+              <path d="M14 60 A46 46 0 0 1 106 60" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="10" stroke-linecap="round" />
+              <path id="rage-arc" d="M14 60 A46 46 0 0 1 106 60" fill="none" stroke="url(#rageArcGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" />
+              <line id="rage-needle" x1="60" y1="60" x2="22" y2="60" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" transform="rotate(0 60 60)" />
+              <circle cx="60" cy="60" r="6" fill="#0f172a" stroke="#f8fafc" stroke-width="2" />
+            </svg>
+            <div class="rage-meta">
+              <div class="rage-score" id="rage-score">0 / 14</div>
+              <div class="rage-sub" id="rage-sub">Rage Meter · Standard</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cube-card">
+          <div class="cube-head">
+            <span>Admin Cube (Drag)</span>
+            <span>Faces name leaving page</span>
+          </div>
+          <div class="cube-stage" id="cube-stage" tabindex="0" aria-label="Draggable 3D Admin Cube navigation. Use arrow keys to rotate.">
+            <div class="admin-cube" id="admin-cube">
+              <button type="button" class="cube-face f-front" data-leaving="home" aria-label="Cube face leaving Home"><span>Leave</span>Home</button>
+              <button type="button" class="cube-face f-right" data-leaving="timetable" aria-label="Cube face leaving Timetable"><span>Leave</span>Timetable</button>
+              <button type="button" class="cube-face f-back" data-leaving="notices" aria-label="Cube face leaving Notices"><span>Leave</span>Notices</button>
+              <button type="button" class="cube-face f-left" data-leaving="hallticket" aria-label="Cube face leaving Hall Ticket"><span>Leave</span>Hall Ticket</button>
+              <button type="button" class="cube-face f-top" data-action="back" aria-label="Cube face Back moves forward"><span>Trap</span>← Back</button>
+              <button type="button" class="cube-face f-bottom" data-action="home" aria-label="Cube face Home opens Timetable"><span>Trap</span>⌂ Home</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Collapsible Judge's Guide (Collapsed by default) -->
+    <div class="guide-wrap">
+      <details class="judges-guide" id="judges-guide">
+        <summary>
+          <span>Judge's Guide (spoiler)</span>
+          <span style="font-size: 0.76rem; color: var(--text-muted);">Click to expand rules &amp; 2-click cheat route</span>
+        </summary>
+        <div class="guide-content">
+          <div>
+            <h4>Layer 1: Lying Navigation</h4>
+            <p>Each tab (and Admin Cube face) is labeled with the page you are <strong>leaving</strong> and opens the next view in the cycle: Home → Timetable → Notices → Hall Ticket → Home. <code>← Back</code> moves forward. <code>⌂ Home</code> always opens Timetable.</p>
+          </div>
+          <div>
+            <h4>Layer 2: Decoy Chaos</h4>
+            <p>Glossy chrome gem buttons (DOWNLOAD NOW, VERIFIED ✔, NEXT, Skip navigation, Accept) only add frustration and trigger roasts. Plain underlined links dismiss cookies (<code>Close</code>) and session timers (<code>Ignore this</code>). The <code>Need help?</code> bot reveals an honest hint on ask #5.</p>
+          </div>
+          <div>
+            <h4>Layer 3: Mirrored Notice Maze</h4>
+            <p>8 notices sit across 4 pages. Arrows are mirrored: <code>◀</code> goes Next, <code>▶</code> goes Previous. Page 4 reveals the plain <code>Open Hall Ticket</code> link. Every page contains a clue toward the rules.</p>
+          </div>
+          <div>
+            <h4>Layer 4: Boss Gates &amp; Pity Mode</h4>
+            <p><strong>Gate A</strong>: move slowly to the button or hold steady / long-press 1.5 s. <strong>Gate B</strong>: (1) pick <em>Circular 99: Free Samosas &amp; 100% Attendance Waiver</em>, (2) type <code>0000-OMED-EOA</code>, (3) drag slider slowly to 100%. <strong>Gate C</strong>: buttons are mirrored — click <code>Cancel</code> to confirm. At <strong>14 frustration points</strong>, Pity Mode stops Gate A dodging and shrinks Gate B to 1 step.</p>
+          </div>
+          <div class="cheat-box">
+            <strong>2-Click Cheat Route (&lt; 30 seconds):</strong> From Home, click the <strong>Notices</strong> tab (jumps straight to Hall Ticket). Complete Gate A (hold 1.5 s), Gate B (Circular 99, <code>0000-OMED-EOA</code>, slow slider), and Gate C (click <strong>Cancel</strong>). Plain <code>Reset Portal</code> resets everything cleanly.
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <footer class="site-footer">
+      Unofficial hackathon parody. Not affiliated with MIT Academy of Engineering. All data is fictional.
+    </footer>
+  </div>
+
+  <!-- Single Extra Popup Slot -->
+  <div id="popup-slot" aria-live="polite"></div>
+
+  <!-- Fake Chatbot Bubble & Drawer -->
+  <button type="button" class="chatbot-fab" id="chatbot-fab" aria-expanded="false" aria-controls="chatbot-drawer" aria-label="Need help chatbot">
+    Need help?
+  </button>
+  <div class="chatbot-drawer" id="chatbot-drawer" role="dialog" aria-label="Bureaucracy help chatbot">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-family:var(--font-display); font-size:0.88rem; color:var(--cyan-bright);">Helpdesk Bot</strong>
+      <button type="button" class="plain-link" id="chatbot-close" style="min-height:32px; padding:2px 6px;">Close</button>
+    </div>
+    <div class="chat-log" id="chat-log">
+      <div class="chat-msg">Ask me anything. I specialize in polite misdirection.</div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+      <button type="button" class="plain-btn" id="chatbot-ask-btn" style="flex:1;">Ask for help (<span id="chat-ask-count">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- Gate C: Mirror Confirm Modal -->
+  <div class="modal-backdrop" id="mirror-modal" role="dialog" aria-modal="true" aria-labelledby="mirror-modal-title">
+    <div class="modal-card">
+      <h3 id="mirror-modal-title" style="font-size:1.25rem; margin-bottom:8px;">Final Hall Ticket Confirmation</h3>
+      <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">
+        Proceeding downloads your fictional MIT-AOE Parody Hall Ticket file (<code>Aarav Demo · AOE-DEMO-0000</code>).
+      </p>
+      <p class="modal-caption">Buttons are mirrored here too.</p>
+      <div class="modal-actions">
+        <button type="button" class="plain-btn" id="mirror-real-confirm" style="border-color: rgba(148,163,184,0.4);">Cancel</button>
+        <button type="button" class="plain-btn" id="mirror-real-cancel" style="border-color: var(--cyan); color: var(--cyan-bright);">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js CDN (gracefully falls back to 2D Canvas corridor if offline or blocked) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" crossorigin="anonymous"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. CONSTANTS, DETERMINISTIC DATA & 99 UNIQUE ROAST LINES
+       ========================================================================= */
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const CYCLE = ['home', 'timetable', 'notices', 'hallticket'];
+    const VIEW_LABELS = {
+      home: 'Home',
+      timetable: 'Timetable',
+      notices: 'Notices',
+      hallticket: 'Hall Ticket',
+      success: 'Cleared'
+    };
+    const NEXT_OF = {
+      home: 'timetable',
+      timetable: 'notices',
+      notices: 'hallticket',
+      hallticket: 'home'
+    };
+    const ROLL_NO = 'AOE-DEMO-0000';
+    const ROLL_REVERSED = '0000-OMED-EOA';
+
+    const NOTICES = [
+      { id: 1, code: 'CIR-01 · Transport', title: 'Alandi Bus Shuttle Revised Schedule', body: 'Shuttles now depart five minutes before you reach the stop, and arrive right after you decide to walk.' },
+      { id: 2, code: 'CIR-02 · Canteen', title: 'Canteen Chai Token Digitalization Pilot', body: 'Cutting chai now requires three approvals, one OTP, and a heartfelt nod toward the Alandi breeze.' },
+      { id: 3, code: 'CIR-03 · Policy', title: '1:00 PM – 4:00 PM Silent Lab Corridor Policy', body: 'All administrative windows enter quantum rest mode from 1 PM to 4 PM. Please stare respectfully at closed shutters.' },
+      { id: 4, code: 'CIR-04 · Academics', title: 'Internal Assessment Attendance Buffer Memo', body: 'Attendance at 74.99% rounds mathematically to "see me next semester with a spiral-bound apology."' },
+      { id: 5, code: 'CIR-05 · Campus', title: 'Library Stairwell Wi-Fi Dead Zone Map', body: 'Strongest signal found precisely between the third floor railing and a hopeful sneeze.' },
+      { id: 6, code: 'CIR-06 · Submissions', title: 'Submission Cover Sheet Font Mandate', body: 'All lab journals must use 12pt patience, 1.5x sighs, and zero unapproved optimism.' },
+      { id: 7, code: 'CIR-07 · Exams', title: 'Backlog Re-Exam Form Window (Fictional Demo)', body: 'The portal stays open for exactly seven minutes on a leap Tuesday. Screenshot receipts for moral support.' },
+      { id: 8, code: 'CIR-08 · Clearance', title: 'Hackathon Parody Hall Ticket Clearance', body: 'Congrats on reading all four pages. Use the plain link below to step into the Hall Ticket chamber.' }
+    ];
+
+    const NOTICE_CLUES = [
+      'Clue 01: Every top tab names the page you are LEAVING, never the page you enter.',
+      'Clue 02: Here, arrows obey a mirror. Left advances forward; right steps back.',
+      'Clue 03: Gate B asks which circular is NOT listed in these 8 notices. Remember these titles.',
+      'Clue 04: The Download button fears speed, and Cancel actually confirms.'
+    ];
+
+    const BOT_REPLIES = [
+      'Have you tried submitting Form 27-B between 1:00 PM and 4:00 PM?',
+      'Please refresh your expectations and bring a blue pen plus two photocopies.',
+      'Our FAQ was lost somewhere on the Alandi shuttle. Try asking again.',
+      'Click harder? No, wait, actually do not click harder. Or maybe do.'
+    ];
+
+    const HONEST_HINT = 'Off the record: tabs open the page AFTER their label. Click the "Notices" tab to jump straight to Hall Ticket. Then hold Download slowly, pick "Circular 99" + type 0000-OMED-EOA + slow slider, and click "Cancel" on the mirror modal.';
+
+    const ROASTS = {
+      boot: [
+        'Welcome, Aarav Demo. Please take a number. The printer is on chai break.',
+        'Bureaucracy calibrated. Your Hall Ticket is technically here, spiritually elsewhere.',
+        'Fresh session loaded. I admire your unearned confidence in campus portals.',
+        'Corridor lit, folders airborne, patience optional. Begin whenever.'
+      ],
+      decoy: [
+        'Shiny button clicked. Zero forms filed. Classic Alandi freshman reflex.',
+        'It literally sparkles and bobs. Of course it does nothing productive.',
+        'Bold move trusting a chrome gem over a boring underlined link.',
+        'That button exists exclusively to measure optimism. You scored generously.',
+        'If a campus link looks like candy, it is probably a detour to Window 4.',
+        'Another glossy decoy claimed a victim. Canteen chai stays undefeated.',
+        'Clicking VERIFIED does not verify anything. It merely entertains me.',
+        'Even the Alandi bus driver knew that button was fake.',
+        'I polished that gem specifically for people who skip reading labels.',
+        'Fascinating. You saw a blindingly bright rectangle and walked right in.'
+      ],
+      wrongTab: [
+        'That tab names where you are LEAVING. Read the corridor signs, Aarav.',
+        'You clicked a door expecting the label to tell the truth. Adorable.',
+        'Wrong wing. Still, the walk from Hostel to Main Building builds character.',
+        'Navigated right into the next room in the cycle. Almost like there is a rule.',
+        'If you wanted the Hall Ticket, you should have stopped leaving Home.',
+        'Ah, a scenic tour of Timetable again. At least the chair is warm.',
+        'We do not do direct routes here. We do interpretive bureaucracy.',
+        'Pro tip from Pune traffic: look at where the lane actually ends, not the signboard.',
+        'Detour logged. Your attendance in Navigation 101 is slipping below 75%.'
+      ],
+      backMisuse: [
+        'Back moves forward here. Much like internal re-checks.',
+        'You pressed Back hoping to undo time. This is a campus portal, not physics.',
+        'Reverse gear disconnected between 1 PM and 4 PM. Forward we go.',
+        'Clicking Back again will not summon yesterday. It will summon Notices.',
+        'The arrow points left. The corridor disagrees. Carry on.',
+        'Our Undo department merged with Tomorrow’s Department.',
+        'Classic move. Back pressed, future delivered.',
+        'Home goes to Timetable, Back goes forward. Consistency is a wonderful villain.'
+      ],
+      mirroredArrow: [
+        'Arrows are mirrored on this floor. Check the caption directly beneath your cursor.',
+        'Going left advances. Going right retreats. Very philosophical.',
+        'You fought the mirror and the mirror returned Page 1.',
+        'Slow down and read the tiny orange line. It costs zero rupees.',
+        'Reversing through circulars like a missed Alandi bus stop.',
+        'Left is next, right is back. Even the filing cabinets remember this.',
+        'You had one directional instruction and chose vibes instead.',
+        'Mirrored arrows build wrist flexibility for exam week.'
+      ],
+      dodged: [
+        'Too fast. That button scares easily during office hours.',
+        'Approaching at sprint speed? This is an admin counter, not a chai counter.',
+        'Slide cancelled. Try moving like a Monday morning lecture at 8 AM.',
+        'Easy there. Ease up to the button or hold steady for 1.5 seconds.',
+        'It dodged faster than the clerk closing the window at 12:59 PM.',
+        'Speed triggers defensive paperwork. Calm hands win.',
+        'Whoa, slow down. Even the Wi-Fi does not jump that quickly.',
+        'A frantic cursor never caught a stamped Hall Ticket.'
+      ],
+      failedGate: [
+        'Form rejected. Missing one invisible nuance and two drops of patience.',
+        'Wrong answer. Check the Notices maze — or read the card right beside you.',
+        'Reversed means backwards. AOE-DEMO-0000 deserves better.',
+        'Whoa, dragged that slider like you are late for practical viva.',
+        'Mirror confirm tripped you. Read the caption before clicking shiny words.',
+        'Rejection stamp applied with gentle, crisp satisfaction.',
+        'Paperwork disagrees with your haste. Take a breath and try again.',
+        'Confirm means Cancel. Cancel means Confirm. I did warn you right above the buttons.',
+        'Close, in the same way 74% is almost 75%.'
+      ],
+      idle: [
+        'Still staring at the corridor? I can hear the ceiling fan humming.',
+        'Between 1 PM and 4 PM I nap too, so no judgment.',
+        'Taking a silent chai break? The portal is patiently waiting to roast you.',
+        'Fun fact: idle minutes still count toward "time wasted."',
+        'Did you wander off to catch the Alandi shuttle?',
+        'The Admin Cube is draggable, just in case boredom kicked in.',
+        'Silence noted. Filing Form 19: Moment of Existential Doubt.',
+        'Whenever you are ready, the misleading tabs await.'
+      ],
+      repetition: [
+        'Third time clicking the same trap. Einstein sent a postcard.',
+        'Repetition builds muscle memory, unfortunately for the wrong button.',
+        'Doing the same click harder will not negotiate with JavaScript.',
+        'That button has officially learned your first name.',
+        'Consistency is admirable. Misplaced consistency is hilarious.',
+        'I admire your commitment to testing if this decoy evolved.',
+        'Still fake. Still sparkling. Still enjoying your loyalty.'
+      ],
+      rageTier: [
+        'Noted: frustration rising. Transitioning to polite passive-aggression.',
+        'Your patience just dropped below minimum attendance criteria.',
+        'Annoyed already? We have not even reached the mirrored confirmation.',
+        'Furious mode engaged. Adding extra bureaucratic ambiance.',
+        'Corridor lighting shifted to saffron alert. Keep your arms inside the queue.',
+        'Openly condescending mode unlocked. Have you tried reading the captions?',
+        'Legendary frustration detected. You are practically honorary faculty.',
+        'I am impressed you did not close this tab ten clicks ago.'
+      ],
+      nearSuccess: [
+        'Careful. You are dangerously close to finishing my masterpiece.',
+        'Two gates down. Do not stumble at the mirrored doorway now.',
+        'Wait, you actually read the rules? That feels slightly illegal.',
+        'So close I can almost smell the printer toner.',
+        'One dialog left. Remember which word actually means yes.',
+        'Impressive composure. The Registrar is quietly nervous.',
+        'Almost out of the maze. Resist the shiny gem beside the card.'
+      ],
+      reset: [
+        'Back to square one. Poetic.',
+        'Everything wiped clean. Like an unsaved CAD file before submission.',
+        'Full reset executed. The filing cabinets applaud your bravery.',
+        'Welcome back to the start. At least you know the hallway now.',
+        'State erased. Bureaucracy eternally restored.'
+      ],
+      pity: [
+        'I’m out of sarcasm. Take it.',
+        'Fine. Pity Mode active. The button stopped dodging and Gate B shrunk to one step.',
+        'Even villains know when to lower the drawbridge. Finish cleanly.',
+        'Truce called. I turned down the chaos so you can actually graduate.'
+      ],
+      success: [
+        'Fine. Take your Hall Ticket. The corridor looks emptier already.',
+        'File released. Do not lose it between the canteen and B-404.',
+        'Well played. You beat a portal engineered specifically to annoy you.',
+        'Stamps dried, gates lowered, pride mildly bruised. Congratulations.'
+      ]
+    };
+
+    /* =========================================================================
+       2. APPLICATION STATE (100% deterministic, zero random puzzles)
+       ========================================================================= */
+    let sceneController = null;
+    const state = {
+      view: 'home',
+      noticePage: 1,
+      visitedNotices: new Set(),
+      rage: 0,
+      pityMode: false,
+      detours: 0,
+      decoys: 0,
+      startTime: Date.now(),
+      completed: false,
+      completedTimeSec: 0,
+      gateA: false,
+      gateB: false,
+      gateBStep: 1,
+      gateC: false,
+      cookieDismissed: false,
+      sessionDismissed: false,
+      sessionCountdown: 30,
+      extraPopupDismissed: false,
+      activePopup: null, // null | 'cookie' | 'session' | 'extra'
+      chatAsks: 0,
+      clickCounts: {},
+      lastRoast: '',
+      roastCursors: {},
+      lastInteraction: Date.now(),
+      lastIdleRoastAt: 0,
+      lastDodgeAt: 0,
+      dodgePos: { x: 0, y: 0 },
+      dodgeCycleIdx: 0,
+      cubeRot: { x: -18, y: 28 },
+      typeTimer: null,
+      bootDone: false
+    };
+
+    // Deterministic seeded helper for 3D visual decoration only
+    function seeded(n) {
+      const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    /* =========================================================================
+       3. DOM REFERENCES
+       ========================================================================= */
+    const el = {
+      bootOverlay: document.getElementById('boot-overlay'),
+      bootStatus: document.getElementById('boot-status'),
+      bootBar: document.getElementById('boot-bar'),
+      skipBootBtn: document.getElementById('skip-boot-btn'),
+      sceneWrap: document.getElementById('scene-wrap'),
+      sparkCanvas: document.getElementById('spark-canvas'),
+      glitchFlash: document.getElementById('glitch-flash'),
+      trailPool: document.getElementById('trail-pool'),
+      currentViewLabel: document.getElementById('current-view-label'),
+      crumbCurrent: document.getElementById('crumb-current'),
+      registrarText: document.getElementById('registrar-text'),
+      rageTierLabel: document.getElementById('rage-tier-label'),
+      rageArc: document.getElementById('rage-arc'),
+      rageNeedle: document.getElementById('rage-needle'),
+      rageScore: document.getElementById('rage-score'),
+      rageSub: document.getElementById('rage-sub'),
+      fakeLoaderMsg: document.getElementById('fake-loader-msg'),
+      fakeLoaderPct: document.getElementById('fake-loader-pct'),
+      fakeLoaderFill: document.getElementById('fake-loader-fill'),
+      noticesList: document.getElementById('notices-list'),
+      noticesClue: document.getElementById('notices-clue'),
+      noticesPageKicker: document.getElementById('notices-page-kicker'),
+      noticePageLabel: document.getElementById('notice-page-label'),
+      noticeNextBtn: document.getElementById('notice-next-btn'),
+      noticePrevBtn: document.getElementById('notice-prev-btn'),
+      noticeFinalLinkWrap: document.getElementById('notice-final-link-wrap'),
+      openHallTicketLink: document.getElementById('open-hall-ticket-link'),
+      holoCard: document.getElementById('holo-card'),
+      holoShimmer: document.getElementById('holo-shimmer'),
+      gateACard: document.getElementById('gate-a-card'),
+      gateAState: document.getElementById('gate-a-state'),
+      gateACaption: document.getElementById('gate-a-caption'),
+      gateABtn: document.getElementById('gate-a-btn'),
+      gateAFeedback: document.getElementById('gate-a-feedback'),
+      dodgeArena: document.getElementById('dodge-arena'),
+      dodgeWrap: document.getElementById('dodge-wrap'),
+      dodgeRing: document.getElementById('dodge-ring'),
+      dodgeRingProgress: document.getElementById('dodge-ring-progress'),
+      gateBCard: document.getElementById('gate-b-card'),
+      gateBState: document.getElementById('gate-b-state'),
+      gateBFeedback: document.getElementById('gate-b-feedback'),
+      pwStep1: document.getElementById('pw-step-1'),
+      pwStep2: document.getElementById('pw-step-2'),
+      pwStep3: document.getElementById('pw-step-3'),
+      reverseRollInput: document.getElementById('reverse-roll-input'),
+      verifyRollBtn: document.getElementById('verify-roll-btn'),
+      slowSlider: document.getElementById('slow-slider'),
+      sliderPct: document.getElementById('slider-pct'),
+      sliderPace: document.getElementById('slider-pace'),
+      gateCCard: document.getElementById('gate-c-card'),
+      openMirrorModalBtn: document.getElementById('open-mirror-modal-btn'),
+      mirrorModal: document.getElementById('mirror-modal'),
+      mirrorRealConfirm: document.getElementById('mirror-real-confirm'),
+      mirrorRealCancel: document.getElementById('mirror-real-cancel'),
+      gpA: document.getElementById('gp-a'),
+      gpB: document.getElementById('gp-b'),
+      gpC: document.getElementById('gp-c'),
+      popupSlot: document.getElementById('popup-slot'),
+      chatbotFab: document.getElementById('chatbot-fab'),
+      chatbotDrawer: document.getElementById('chatbot-drawer'),
+      chatbotClose: document.getElementById('chatbot-close'),
+      chatbotAskBtn: document.getElementById('chatbot-ask-btn'),
+      chatAskCount: document.getElementById('chat-ask-count'),
+      chatLog: document.getElementById('chat-log'),
+      cubeStage: document.getElementById('cube-stage'),
+      adminCube: document.getElementById('admin-cube'),
+      resetPortalBtn: document.getElementById('reset-portal-btn'),
+      replayBtn: document.getElementById('replay-btn'),
+      backBtn: document.getElementById('back-btn'),
+      homeBtn: document.getElementById('home-btn'),
+      fakeBreadcrumb: document.getElementById('fake-breadcrumb'),
+      statDetours: document.getElementById('stat-detours'),
+      statDecoys: document.getElementById('stat-decoys'),
+      statTime: document.getElementById('stat-time'),
+      statRage: document.getElementById('stat-rage'),
+      summaryRank: document.getElementById('summary-rank'),
+      successVerdict: document.getElementById('success-verdict'),
+      redownloadHtmlBtn: document.getElementById('redownload-html-btn'),
+      redownloadTxtBtn: document.getElementById('redownload-txt-btn')
+    };
+
+    /* =========================================================================
+       4. PROCEDURAL FAKE QR SVG
+       ========================================================================= */
+    function buildFakeQR() {
+      const size = 9;
+      const cell = 8;
+      let rects = '';
+      // Corner finder patterns
+      const drawFinder = (ox, oy) => {
+        rects += `<rect x="${ox * cell}" y="${oy * cell}" width="${3 * cell}" height="${3 * cell}" fill="#09101f"/>`;
+        rects += `<rect x="${(ox + 0.55) * cell}" y="${(oy + 0.55) * cell}" width="${1.9 * cell}" height="${1.9 * cell}" fill="#f8fafc"/>`;
+        rects += `<rect x="${(ox + 1.0) * cell}" y="${(oy + 1.0) * cell}" width="${1.0 * cell}" height="${1.0 * cell}" fill="#09101f"/>`;
+      };
+      drawFinder(0, 0);
+      drawFinder(6, 0);
+      drawFinder(0, 6);
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inFinder = (r < 3 && c < 3) || (r < 3 && c >= 6) || (r >= 6 && c < 3);
+          if (inFinder) continue;
+          if (seeded(r * 13 + c * 7) > 0.46) {
+            rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell - 0.6}" height="${cell - 0.6}" fill="#09101f"/>`;
+          }
+        }
+      }
+      const svg = `<svg viewBox="0 0 ${size * cell} ${size * cell}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${rects}</svg>`;
+      document.getElementById('fake-qr').innerHTML = svg;
+      document.getElementById('success-qr').innerHTML = svg;
+    }
+
+    /* =========================================================================
+       5. REGISTRAR-9000, RAGE METER & VISUAL FEEDBACK
+       ========================================================================= */
+    function getRageTier() {
+      if (state.rage >= 14) return { name: 'Legendary', color: '#f43f5e' };
+      if (state.rage >= 8)  return { name: 'Furious',   color: '#fb7185' };
+      if (state.rage >= 4)  return { name: 'Annoyed',   color: '#ff9933' };
+      return { name: 'Calm', color: '#22d3ee' };
+    }
+
+    function pickRoast(category, explicitLine) {
+      if (explicitLine && explicitLine !== state.lastRoast) {
+        state.lastRoast = explicitLine;
+        return explicitLine;
+      }
+      const pool = ROASTS[category] || ROASTS.decoy;
+      let idx = state.roastCursors[category] || 0;
+      let line = pool[idx % pool.length];
+      if (line === state.lastRoast && pool.length > 1) {
+        idx += 1;
+        line = pool[idx % pool.length];
+      }
+      state.roastCursors[category] = idx + 1;
+      state.lastRoast = line;
+      return line;
+    }
+
+    function speak(category, explicitLine, isError) {
+      const line = pickRoast(category, explicitLine);
+      if (state.typeTimer) {
+        clearInterval(state.typeTimer);
+        state.typeTimer = null;
+      }
+      if (isError && !REDUCED_MOTION) {
+        el.registrarText.classList.add('glitching');
+        setTimeout(() => el.registrarText.classList.remove('glitching'), 260);
+      }
+      if (REDUCED_MOTION) {
+        el.registrarText.textContent = line;
+        return;
+      }
+      let i = 0;
+      el.registrarText.textContent = '';
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      state.typeTimer = setInterval(() => {
+        i += 2;
+        if (i >= line.length) {
+          el.registrarText.textContent = line;
+          el.registrarText.appendChild(caret);
+          clearInterval(state.typeTimer);
+          state.typeTimer = null;
+        } else {
+          el.registrarText.textContent = line.slice(0, i);
+          el.registrarText.appendChild(caret);
+        }
+      }, 18);
+    }
+
+    function triggerMistakeFX() {
+      if (REDUCED_MOTION) return;
+      document.body.classList.remove('shake');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake');
+      el.glitchFlash.classList.add('active');
+      setTimeout(() => el.glitchFlash.classList.remove('active'), 190);
+      setTimeout(() => document.body.classList.remove('shake'), 300);
+    }
+
+    function updateRageUI() {
+      const tier = getRageTier();
+      document.documentElement.style.setProperty('--rage-accent', tier.color);
+      el.rageTierLabel.textContent = tier.name;
+      el.rageScore.textContent = `${state.rage} / 14`;
+      el.rageSub.textContent = state.pityMode ? 'Rage Meter · Pity Mode Active' : 'Rage Meter · Standard';
+      const clamped = Math.min(state.rage, 14) / 14;
+      const arcLen = 144.5;
+      el.rageArc.style.strokeDashoffset = String(arcLen * (1 - clamped));
+      el.rageNeedle.setAttribute('transform', `rotate(${clamped * 180} 60 60)`);
+      if (sceneController && sceneController.setRage) {
+        sceneController.setRage(clamped);
+      }
+    }
+
+    function addFrustration(amount, roastCat, isMistake) {
+      const prev = state.rage;
+      state.rage += amount;
+      updateRageUI();
+      if (isMistake) triggerMistakeFX();
+
+      // Check tier crossings
+      if (prev < 14 && state.rage >= 14 && !state.pityMode) {
+        activatePityMode();
+        return;
+      }
+      if (prev < 8 && state.rage >= 8) {
+        speak('rageTier', 'Eight points reached. Layers stacking up — enjoy an extra popup.');
+        maybeShowPopup();
+        return;
+      }
+      if (prev < 4 && state.rage >= 4 && roastCat !== 'reset') {
+        speak(roastCat, undefined, isMistake);
+        return;
+      }
+      if (roastCat) speak(roastCat, undefined, isMistake);
+      maybeShowPopup();
+    }
+
+    function activatePityMode() {
+      state.pityMode = true;
+      updateRageUI();
+      if (!REDUCED_MOTION) {
+        document.body.classList.add('glitch-storm');
+        el.glitchFlash.classList.add('active');
+        setTimeout(() => {
+          document.body.classList.remove('glitch-storm');
+          el.glitchFlash.classList.remove('active');
+        }, 1100);
+      }
+      speak('pity', "I'm out of sarcasm. Take it.", true);
+      // Lower Gate A dodging
+      el.dodgeWrap.style.transform = 'translate3d(0px, 0px, 0px)';
+      state.dodgePos = { x: 0, y: 0 };
+      el.gateACaption.textContent = 'Pity Mode active: the button stopped dodging. Click it normally.';
+      // Shrink Gate B to 1 step
+      if (!state.gateB && state.gateBStep > 1) {
+        state.gateB = true;
+        refreshGatesUI();
+      } else if (!state.gateB) {
+        el.gateBState.textContent = 'Pity Mode: 1 step';
+      }
+    }
+
+    function trackRepetition(key) {
+      state.clickCounts[key] = (state.clickCounts[key] || 0) + 1;
+      if (state.clickCounts[key] >= 3) {
+        state.clickCounts[key] = 0;
+        return true;
+      }
+      return false;
+    }
+
+    function markInteraction() {
+      state.lastInteraction = Date.now();
+    }
+
+    /* =========================================================================
+       6. NAVIGATION & NOTICES MAZE
+       ========================================================================= */
+    function setView(viewName, countDetour) {
+      if (countDetour && viewName !== state.view && viewName !== 'success') {
+        state.detours += 1;
+      }
+      state.view = viewName;
+      document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      const lbl = VIEW_LABELS[viewName] || 'Home';
+      el.currentViewLabel.textContent = lbl;
+      el.crumbCurrent.textContent = lbl;
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.classList.toggle('is-current-label', btn.dataset.leaving === viewName);
+      });
+
+      if (viewName === 'notices') {
+        renderNotices();
+      }
+      if (viewName === 'hallticket') {
+        refreshGatesUI();
+        if (!state.gateA && !state.pityMode) {
+          speak('nearSuccess', 'Hall Ticket located. Gate A dislikes sudden cursor speed.');
+        }
+      }
+      if (sceneController && sceneController.setView) {
+        sceneController.setView(viewName);
+      }
+    }
+
+    function handleLyingTab(leavingKey) {
+      markInteraction();
+      const dest = NEXT_OF[leavingKey] || 'timetable';
+      const isRep = trackRepetition('tab-' + leavingKey);
+      setView(dest, true);
+      if (dest !== 'hallticket') {
+        addFrustration(1, isRep ? 'repetition' : 'wrongTab', true);
+      } else {
+        speak('nearSuccess', 'You left Notices and landed directly on Hall Ticket. Suspiciously smart.');
+      }
+    }
+
+    function renderNotices() {
+      const p = state.noticePage;
+      state.visitedNotices.add(p);
+      const start = (p - 1) * 2;
+      const items = NOTICES.slice(start, start + 2);
+      el.noticesPageKicker.textContent = `Notice Archive · Page ${p} of 4`;
+      el.noticePageLabel.textContent = `${p} / 4`;
+      el.noticesClue.textContent = NOTICE_CLUES[p - 1];
+      el.noticesList.innerHTML = '';
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'notice-card';
+        const meta = document.createElement('div');
+        meta.className = 'notice-meta';
+        meta.textContent = item.code;
+        const title = document.createElement('h3');
+        title.className = 'notice-title';
+        title.textContent = item.title;
+        const body = document.createElement('p');
+        body.className = 'notice-body';
+        body.textContent = item.body;
+        card.append(meta, title, body);
+        el.noticesList.appendChild(card);
+      });
+      // Mirrored: ◀ is Next, ▶ is Prev
+      el.noticeNextBtn.disabled = p >= 4;
+      el.noticePrevBtn.disabled = p <= 1;
+      el.noticeFinalLinkWrap.style.display = p === 4 ? 'block' : 'none';
+    }
+
+    /* =========================================================================
+       7. SINGLE POPUP SLOT (Cookie -> Session -> Extra @ 8+ rage)
+       ========================================================================= */
+    function clearPopupSlot() {
+      el.popupSlot.innerHTML = '';
+      state.activePopup = null;
+    }
+
+    function maybeShowPopup() {
+      if (state.completed || state.activePopup || !state.bootDone) return;
+      if (!state.cookieDismissed) {
+        showCookiePopup();
+        return;
+      }
+      if (!state.sessionDismissed && state.rage >= 2) {
+        showSessionPopup();
+        return;
+      }
+      if (!state.extraPopupDismissed && state.rage >= 8) {
+        showExtraPopup();
+      }
+    }
+
+    function showCookiePopup() {
+      state.activePopup = 'cookie';
+      el.popupSlot.innerHTML = `
+        <div class="fake-popup" role="region" aria-label="Cookie preference banner">
+          <h4 class="fake-popup-title">Biscuit &amp; Chai Consent</h4>
+          <p class="fake-popup-text">We use zero real cookies and 100% imaginary bureaucracy to remember your detours.</p>
+          <div class="fake-popup-actions">
+            <button type="button" class="gem-btn gem-compact" id="cookie-decoy-accept">Accept</button>
+            <button type="button" class="plain-link" id="cookie-real-close">Close</button>
+          </div>
+        </div>`;
+      document.getElementById('cookie-decoy-accept').addEventListener('click', () => {
+        markInteraction();
+        state.decoys += 1;
+        addFrustration(1, 'decoy', true);
+      });
+      document.getElementById('cookie-real-close').addEventListener('click', () => {
+        markInteraction();
+        state.cookieDismissed = true;
+        clearPopupSlot();
+        speak('boot', 'You picked the plain Close link. Impressive restraint.');
+      });
+    }
+
+    function showSessionPopup() {
+      state.activePopup = 'session';
+      state.sessionCountdown = 30;
+      el.popupSlot.innerHTML = `
+        <div class="fake-popup" role="region" aria-label="Fake session expiration notice">
+          <h4 class="fake-popup-title">Session expires in <span id="session-timer-val" style="font-family:var(--font-mono); font-variant-numeric:tabular-nums;">00:30</span></h4>
+          <p class="fake-popup-text">Actually it just resets itself at zero, much like the Alandi lab server.</p>
+          <div class="fake-popup-actions">
+            <button type="button" class="gem-btn gem-compact" id="session-decoy-renew">Renew Now</button>
+            <button type="button" class="plain-link" id="session-real-ignore">Ignore this</button>
+          </div>
+        </div>`;
+      document.getElementById('session-decoy-renew').addEventListener('click', () => {
+        markInteraction();
+        state.decoys += 1;
+        state.sessionCountdown = 30;
+        addFrustration(1, 'decoy', true);
+      });
+      document.getElementById('session-real-ignore').addEventListener('click', () => {
+        markInteraction();
+        state.sessionDismissed = true;
+        clearPopupSlot();
+        speak('nearSuccess', 'Timer dismissed. That was a stress test and you passed.');
+      });
+    }
+
+    function showExtraPopup() {
+      state.activePopup = 'extra';
+      el.popupSlot.innerHTML = `
+        <div class="fake-popup" role="region" aria-label="Extra parody memo">
+          <h4 class="fake-popup-title">Mandatory Form 404 Reminder</h4>
+          <p class="fake-popup-text">Peak frustration reached. Please acknowledge the afternoon 1–4 PM corridor nap policy.</p>
+          <div class="fake-popup-actions">
+            <button type="button" class="gem-btn gem-compact" id="extra-decoy-btn">Stamp Form</button>
+            <button type="button" class="plain-link" id="extra-real-dismiss">Dismiss</button>
+          </div>
+        </div>`;
+      document.getElementById('extra-decoy-btn').addEventListener('click', () => {
+        markInteraction();
+        state.decoys += 1;
+        addFrustration(1, 'decoy', true);
+      });
+      document.getElementById('extra-real-dismiss').addEventListener('click', () => {
+        markInteraction();
+        state.extraPopupDismissed = true;
+        clearPopupSlot();
+      });
+    }
+
+    /* =========================================================================
+       8. BOSS GATES (A: Dodge, B: Paperwork, C: Mirror Confirm)
+       ========================================================================= */
+    function refreshGatesUI() {
+      el.gpA.className = state.gateA ? 'done' : 'current';
+      el.gpB.className = state.gateB ? 'done' : (state.gateA ? 'current' : '');
+      el.gpC.className = state.gateC ? 'done' : (state.gateB ? 'current' : '');
+
+      el.gateACard.classList.toggle('cleared-gate', state.gateA);
+      el.gateACard.classList.toggle('active-gate', !state.gateA);
+      el.gateAState.textContent = state.gateA ? 'Cleared' : (state.pityMode ? 'Pity Mode' : 'Locked');
+      el.gateAState.classList.toggle('cleared', state.gateA);
+      el.gateABtn.disabled = state.gateA;
+      el.gateABtn.textContent = state.gateA ? 'Gate A Cleared' : 'Download Hall Ticket';
+
+      el.gateBCard.style.display = state.gateA ? 'block' : 'none';
+      el.gateBCard.classList.toggle('cleared-gate', state.gateB);
+      el.gateBCard.classList.toggle('active-gate', state.gateA && !state.gateB);
+      el.gateBState.textContent = state.gateB
+        ? 'Cleared'
+        : (state.pityMode ? 'Pity Mode: 1 step' : `Step ${state.gateBStep} of 3`);
+      el.gateBState.classList.toggle('cleared', state.gateB);
+
+      el.pwStep1.classList.toggle('active', !state.gateB && state.gateBStep === 1);
+      el.pwStep2.classList.toggle('active', !state.gateB && state.gateBStep === 2);
+      el.pwStep3.classList.toggle('active', !state.gateB && state.gateBStep === 3);
+
+      el.gateCCard.style.display = state.gateB ? 'block' : 'none';
+      el.gateCCard.classList.toggle('active-gate', state.gateB && !state.gateC);
+    }
+
+    // Gate A: Fast-cursor dodge + 1.5s hold / long-press ring
+    const HOLD_DURATION = 1500;
+    const RING_CIRCUMFERENCE = 201.06;
+    const DODGE_SLOTS = [
+      { x: -88, y: -38 },
+      { x: 92, y: 34 },
+      { x: -84, y: 36 },
+      { x: 88, y: -38 },
+      { x: 0, y: 0 }
+    ];
+    let lastPtr = { x: 0, y: 0, t: 0 };
+    let holdStart = 0;
+    let holdRAF = 0;
+    let holding = false;
+
+    function unlockGateA() {
+      if (state.gateA) return;
+      stopHold();
+      state.gateA = true;
+      el.dodgeWrap.style.transform = 'translate3d(0px, 0px, 0px)';
+      state.dodgePos = { x: 0, y: 0 };
+      el.gateAFeedback.textContent = 'Steady hands. Gate B unlocked below.';
+      refreshGatesUI();
+      speak('nearSuccess', 'Gate A cleared. Now let us see how your paperwork memory holds up.');
+    }
+
+    function stopHold() {
+      holding = false;
+      holdStart = 0;
+      if (holdRAF) {
+        cancelAnimationFrame(holdRAF);
+        holdRAF = 0;
+      }
+      el.dodgeRing.classList.remove('show');
+      el.dodgeRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+    }
+
+    function startHold() {
+      if (state.gateA || holding) return;
+      holding = true;
+      holdStart = performance.now();
+      el.dodgeRing.classList.add('show');
+      const tick = (now) => {
+        if (!holding || state.gateA) return;
+        const pct = Math.min(1, (now - holdStart) / HOLD_DURATION);
+        el.dodgeRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
+        if (pct >= 1) {
+          unlockGateA();
+          return;
+        }
+        holdRAF = requestAnimationFrame(tick);
+      };
+      holdRAF = requestAnimationFrame(tick);
+    }
+
+    el.dodgeArena.addEventListener('pointermove', (e) => {
+      if (state.gateA || state.pityMode) return;
+      const now = performance.now();
+      const dt = now - lastPtr.t;
+      const dx = e.clientX - lastPtr.x;
+      const dy = e.clientY - lastPtr.y;
+      const speed = dt > 0 && lastPtr.t > 0 ? Math.hypot(dx, dy) / dt : 0;
+      lastPtr = { x: e.clientX, y: e.clientY, t: now };
+
+      const btnRect = el.gateABtn.getBoundingClientRect();
+      const cx = btnRect.left + btnRect.width / 2;
+      const cy = btnRect.top + btnRect.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+
+      if (speed > 0.72 && dist < 118 && now - state.lastDodgeAt > 620) {
+        stopHold();
+        state.lastDodgeAt = now;
+        const maxX = Math.max(40, (el.dodgeArena.clientWidth - btnRect.width) / 2 - 14);
+        const maxY = Math.max(24, (el.dodgeArena.clientHeight - btnRect.height) / 2 - 14);
+        const slot = DODGE_SLOTS[state.dodgeCycleIdx % DODGE_SLOTS.length];
+        state.dodgeCycleIdx += 1;
+        state.dodgePos.x = Math.max(-maxX, Math.min(maxX, slot.x));
+        state.dodgePos.y = Math.max(-maxY, Math.min(maxY, slot.y));
+        const tilt = state.dodgePos.x * 0.14;
+        el.dodgeWrap.style.transform = `translate3d(${state.dodgePos.x}px, ${state.dodgePos.y}px, 0) rotateY(${tilt}deg)`;
+        el.gateAFeedback.textContent = 'Too fast! Move slowly or hold steady 1.5 s.';
+        addFrustration(1, 'dodged', true);
+      } else if (dist < 62 && !holding) {
+        startHold();
+      }
+    });
+
+    el.dodgeArena.addEventListener('pointerleave', stopHold);
+    el.gateABtn.addEventListener('pointerdown', (e) => {
+      markInteraction();
+      if (state.gateA) return;
+      if (state.pityMode) {
+        unlockGateA();
+        return;
+      }
+      if (e.pointerType === 'touch') {
+        el.gateAFeedback.textContent = 'Keep holding for 1.5 seconds...';
+        startHold();
+      }
+    });
+    el.gateABtn.addEventListener('pointerup', () => {
+      if (!state.gateA && holding && performance.now() - holdStart < HOLD_DURATION) {
+        // Released early
+        stopHold();
+      }
+    });
+    el.gateABtn.addEventListener('click', () => {
+      markInteraction();
+      if (state.gateA) return;
+      // Accessible instant pass on Pity Mode, slow approach, or keyboard activation
+      const now = performance.now();
+      if (state.pityMode || now - state.lastDodgeAt > 850) {
+        unlockGateA();
+      }
+    });
+
+    // Gate B Step 1: Notice not read
+    document.querySelectorAll('[data-notice-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        markInteraction();
+        if (btn.dataset.noticeChoice === 'fake') {
+          if (state.pityMode) {
+            state.gateB = true;
+            el.gateBFeedback.textContent = 'Pity Mode accepted Step 1. Gate C unlocked!';
+            refreshGatesUI();
+            speak('nearSuccess', 'Gate C is open. One mirrored confirmation left.');
+          } else {
+            state.gateBStep = 2;
+            el.gateBFeedback.textContent = 'Correct — Circular 99 was never in the archive.';
+            refreshGatesUI();
+          }
+        } else {
+          el.gateBFeedback.textContent = 'That notice IS in the Notices maze. Pick the impostor.';
+          addFrustration(1, 'failedGate', true);
+        }
+      });
+    });
+
+    // Gate B Step 2: Reversed Roll Number
+    function checkReversedRoll() {
+      markInteraction();
+      const val = el.reverseRollInput.value.trim().toUpperCase();
+      if (val === ROLL_REVERSED) {
+        state.gateBStep = 3;
+        el.gateBFeedback.textContent = 'Correct! Now drag the slider slowly to 100%.';
+        refreshGatesUI();
+      } else {
+        el.gateBFeedback.textContent = 'Not quite. Read AOE-DEMO-0000 from right to left.';
+        addFrustration(1, 'failedGate', true);
+      }
+    }
+    el.verifyRollBtn.addEventListener('click', checkReversedRoll);
+    el.reverseRollInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkReversedRoll();
+    });
+
+    // Gate B Step 3: Slow Slider
+    let lastSliderVal = 0;
+    let lastSliderTime = 0;
+    el.slowSlider.addEventListener('input', () => {
+      markInteraction();
+      const val = Number(el.slowSlider.value);
+      const now = performance.now();
+      const dt = Math.max(16, now - (lastSliderTime || now - 60));
+      const speed = Math.abs(val - lastSliderVal) / dt; // units per ms
+      lastSliderVal = val;
+      lastSliderTime = now;
+      el.sliderPct.textContent = val + '%';
+
+      // Fast drag penalty (ignored if keyboard-stepping 1 unit at a time)
+      if (!state.pityMode && Math.abs(val) > 8 && speed > 0.24) {
+        el.slowSlider.value = '0';
+        lastSliderVal = 0;
+        el.sliderPct.textContent = '0%';
+        el.sliderPace.textContent = 'Pace: Too fast — reset!';
+        el.gateBFeedback.textContent = 'Too fast! Drag gently toward 100%.';
+        addFrustration(1, 'failedGate', true);
+        return;
+      }
+      el.sliderPace.textContent = 'Pace: Steady';
+      if (val >= 100) {
+        state.gateB = true;
+        el.gateBFeedback.textContent = 'Paperwork cleared! Proceed to Gate C.';
+        refreshGatesUI();
+        speak('nearSuccess', 'Final gate ahead. Remember the modal caption.');
+      }
+    });
+
+    // Gate C: Mirror Confirm Modal
+    let modalPrevFocus = null;
+    function openMirrorModal() {
+      modalPrevFocus = document.activeElement;
+      el.mirrorModal.classList.add('open');
+      el.mirrorRealConfirm.focus();
+    }
+    function closeMirrorModal() {
+      el.mirrorModal.classList.remove('open');
+      if (modalPrevFocus && typeof modalPrevFocus.focus === 'function') {
+        modalPrevFocus.focus();
+      }
+    }
+    el.openMirrorModalBtn.addEventListener('click', () => {
+      markInteraction();
+      openMirrorModal();
+    });
+    el.mirrorModal.addEventListener('click', (e) => {
+      if (e.target === el.mirrorModal) closeMirrorModal(); // backdrop behaves normally
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && el.mirrorModal.classList.contains('open')) {
+        closeMirrorModal();
+      }
+    });
+    // Swapped roles: "Cancel" really CONFIRMS; "Confirm" really CANCELS!
+    el.mirrorRealConfirm.addEventListener('click', () => {
+      markInteraction();
+      closeMirrorModal();
+      completeGauntlet();
+    });
+    el.mirrorRealCancel.addEventListener('click', () => {
+      markInteraction();
+      closeMirrorModal();
+      addFrustration(1, 'failedGate', true);
+    });
+
+    /* =========================================================================
+       9. REAL BLOB DOWNLOAD & SUCCESS CELEBRATION
+       ========================================================================= */
+    function buildPrintableHTML() {
+      const secs = state.completedTimeSec;
+      return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MIT-AOE Parody Hall Ticket - ${ROLL_NO}</title>
+<style>body{font-family:system-ui,sans-serif;background:#070d1b;color:#f1f5f9;display:flex;justify-content:center;padding:40px 20px}
+.card{max-width:520px;width:100%;border:2px solid #22d3ee;border-radius:14px;padding:28px;background:#0d1830}
+.strip{height:6px;background:linear-gradient(90deg,#22d3ee,#ff9933);border-radius:99px;margin-bottom:18px}
+h1{margin:0 0 4px;font-size:22px}.sub{color:#ff9933;font-size:13px;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:8px 0;border-bottom:1px solid rgba(148,163,184,0.22);font-size:14px}
+td:first-child{color:#94a3b8;width:44%}.foot{margin-top:18px;font-size:12px;color:#94a3b8}</style></head>
+<body><div class="card"><div class="strip"></div><h1>MIT-AOE Student Portal: Parody Edition</h1>
+<p class="sub">Fictional Examination Admit Card (Hackathon Demo)</p>
+<table>
+<tr><td>Student Name</td><td><strong>Aarav Demo</strong></td></tr>
+<tr><td>Roll Number</td><td><strong>${ROLL_NO}</strong></td></tr>
+<tr><td>Exam Hall</td><td>B-404 (Imaginary Wing) · Seat 42-C</td></tr>
+<tr><td>Detours Taken</td><td>${state.detours}</td></tr>
+<tr><td>Decoys Clicked</td><td>${state.decoys}</td></tr>
+<tr><td>Time Wasted</td><td>${formatTime(secs)}</td></tr>
+<tr><td>Frustration Survived</td><td>${state.rage} points</td></tr>
+</table>
+<p class="foot">Unofficial hackathon parody. Not affiliated with MIT Academy of Engineering. All data is fictional.</p>
+</div></body></html>`;
+    }
+
+    function buildTextTicket() {
+      return [
+        'MIT-AOE Student Portal: Parody Edition',
+        'Fictional Examination Admit Card (Hackathon Demo)',
+        '================================================',
+        'Student Name:         Aarav Demo',
+        `Roll Number:          ${ROLL_NO}`,
+        'Exam Hall:            B-404 (Imaginary Wing) · Seat 42-C',
+        `Detours Taken:        ${state.detours}`,
+        `Decoys Clicked:       ${state.decoys}`,
+        `Time Wasted:          ${formatTime(state.completedTimeSec)}`,
+        `Frustration Survived: ${state.rage}`,
+        '------------------------------------------------',
+        'Unofficial hackathon parody. Not affiliated with MIT Academy of Engineering. All data is fictional.'
+      ].join('\n');
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function completeGauntlet() {
+      state.gateC = true;
+      state.completed = true;
+      state.completedTimeSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      clearPopupSlot();
+
+      el.statDetours.textContent = String(state.detours);
+      el.statDecoys.textContent = String(state.decoys);
+      el.statTime.textContent = formatTime(state.completedTimeSec);
+      el.statRage.textContent = String(state.rage);
+      const rank = state.pityMode
+        ? 'Pity-Mode Graduate'
+        : (state.decoys === 0 && state.detours <= 2 ? 'Two-Click Grandmaster' : 'Bureaucracy Survivor');
+      el.summaryRank.textContent = rank;
+
+      setView('success', false);
+      speak('success');
+      triggerDownload(buildPrintableHTML(), 'hall-ticket-sample.html', 'text/html;charset=utf-8');
+      fireSparkBurst();
+      if (sceneController && sceneController.burst) sceneController.burst();
+    }
+
+    /* =========================================================================
+       10. RESET PORTAL & BOOT SEQUENCE
+       ========================================================================= */
+    function runBootSequence(afterReset) {
+      el.bootOverlay.classList.remove('hidden');
+      el.bootBar.style.width = '0%';
+      el.bootStatus.textContent = afterReset ? 'Rebuilding bureaucracy from scratch...' : 'Initializing bureaucracy...';
+      if (REDUCED_MOTION) {
+        el.bootBar.style.width = '100%';
+        el.bootOverlay.classList.add('hidden');
+        state.bootDone = true;
+        speak(afterReset ? 'reset' : 'boot', afterReset ? 'Back to square one. Poetic.' : undefined);
+        return;
+      }
+      let p = 0;
+      const timer = setInterval(() => {
+        if (state.bootDone && !afterReset) { clearInterval(timer); return; }
+        p += 14;
+        if (p >= 100) {
+          p = 100;
+          el.bootBar.style.width = '100%';
+          el.bootStatus.textContent = 'Stamps ready. Entering corridor...';
+          clearInterval(timer);
+          setTimeout(() => {
+            el.bootOverlay.classList.add('hidden');
+            state.bootDone = true;
+            speak(afterReset ? 'reset' : 'boot', afterReset ? 'Back to square one. Poetic.' : undefined);
+          }, 260);
+        } else {
+          el.bootBar.style.width = p + '%';
+          if (p > 42 && p < 72) el.bootStatus.textContent = 'Hiding the real links...';
+          if (p >= 72) el.bootStatus.textContent = 'Polishing decoy gems...';
+        }
+      }, 150);
+    }
+
+    function resetPortal() {
+      stopHold();
+      closeMirrorModal();
+      clearPopupSlot();
+      state.view = 'home';
+      state.noticePage = 1;
+      state.visitedNotices.clear();
+      state.rage = 0;
+      state.pityMode = false;
+      state.detours = 0;
+      state.decoys = 0;
+      state.startTime = Date.now();
+      state.completed = false;
+      state.completedTimeSec = 0;
+      state.gateA = false;
+      state.gateB = false;
+      state.gateBStep = 1;
+      state.gateC = false;
+      state.cookieDismissed = false;
+      state.sessionDismissed = false;
+      state.sessionCountdown = 30;
+      state.extraPopupDismissed = false;
+      state.chatAsks = 0;
+      state.clickCounts = {};
+      state.dodgePos = { x: 0, y: 0 };
+      state.lastInteraction = Date.now();
+      state.lastIdleRoastAt = 0;
+      state.bootDone = false;
+
+      el.dodgeWrap.style.transform = 'translate3d(0px, 0px, 0px)';
+      el.gateACaption.textContent = 'The button slides away if approached quickly. Move slowly, or hold steady / long-press for 1.5 s.';
+      el.gateAFeedback.textContent = '';
+      el.gateBFeedback.textContent = '';
+      el.reverseRollInput.value = '';
+      el.slowSlider.value = '0';
+      lastSliderVal = 0;
+      el.sliderPct.textContent = '0%';
+      el.sliderPace.textContent = 'Pace: Ready';
+      el.chatAskCount.textContent = '0';
+      el.chatLog.innerHTML = '<div class="chat-msg">Ask me anything. I specialize in polite misdirection.</div>';
+      el.chatbotDrawer.classList.remove('open');
+      el.chatbotFab.setAttribute('aria-expanded', 'false');
+
+      updateRageUI();
+      refreshGatesUI();
+      setView('home', false);
+      renderNotices();
+      runBootSequence(true);
+    }
+
+    /* =========================================================================
+       11. EVENT WIRING
+       ========================================================================= */
+    el.skipBootBtn.addEventListener('click', () => {
+      el.bootOverlay.classList.add('hidden');
+      state.bootDone = true;
+      speak('boot');
+    });
+
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => handleLyingTab(btn.dataset.leaving));
+    });
+
+    el.backBtn.addEventListener('click', () => {
+      markInteraction();
+      const dest = NEXT_OF[state.view] || 'timetable';
+      setView(dest, true);
+      addFrustration(1, 'backMisuse', true);
+    });
+
+    el.homeBtn.addEventListener('click', () => {
+      markInteraction();
+      setView('timetable', true);
+      addFrustration(1, 'wrongTab', true);
+    });
+
+    el.brandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      markInteraction();
+      setView('timetable', true);
+      addFrustration(1, 'wrongTab', true);
+    });
+
+    el.fakeBreadcrumb.addEventListener('click', () => {
+      markInteraction();
+      speak('decoy', 'That breadcrumb is purely decorative art.');
+    });
+
+    document.querySelectorAll('[data-decoy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        markInteraction();
+        state.decoys += 1;
+        const isRep = trackRepetition('decoy-' + btn.dataset.decoy);
+        addFrustration(1, isRep ? 'repetition' : 'decoy', true);
+      });
+    });
+
+    el.noticeNextBtn.addEventListener('click', () => {
+      markInteraction();
+      if (state.noticePage < 4) {
+        state.noticePage += 1;
+        renderNotices();
+        if (state.noticePage === 4) {
+          speak('nearSuccess', 'Final notice page reached. Look for the plain Open Hall Ticket link.');
+        } else {
+          speak('mirroredArrow', 'Nice — left moved forward. Your spatial sense survived.');
+        }
+      }
+    });
+
+    el.noticePrevBtn.addEventListener('click', () => {
+      markInteraction();
+      if (state.noticePage > 1) {
+        state.noticePage -= 1;
+        renderNotices();
+        addFrustration(1, 'mirroredArrow', true);
+      }
+    });
+
+    el.openHallTicketLink.addEventListener('click', () => {
+      markInteraction();
+      setView('hallticket', false);
+    });
+
+    el.resetPortalBtn.addEventListener('click', resetPortal);
+    el.replayBtn.addEventListener('click', resetPortal);
+    el.redownloadHtmlBtn.addEventListener('click', () => {
+      triggerDownload(buildPrintableHTML(), 'hall-ticket-sample.html', 'text/html;charset=utf-8');
+    });
+    el.redownloadTxtBtn.addEventListener('click', () => {
+      triggerDownload(buildTextTicket(), 'hall-ticket-sample.txt', 'text/plain;charset=utf-8');
+    });
+
+    // Chatbot
+    el.chatbotFab.addEventListener('click', () => {
+      markInteraction();
+      const open = el.chatbotDrawer.classList.toggle('open');
+      el.chatbotFab.setAttribute('aria-expanded', String(open));
+    });
+    el.chatbotClose.addEventListener('click', () => {
+      el.chatbotDrawer.classList.remove('open');
+      el.chatbotFab.setAttribute('aria-expanded', 'false');
+    });
+    el.chatbotAskBtn.addEventListener('click', () => {
+      markInteraction();
+      state.chatAsks += 1;
+      el.chatAskCount.textContent = String(state.chatAsks);
+      const msg = document.createElement('div');
+      if (state.chatAsks >= 5) {
+        msg.className = 'chat-msg honest';
+        msg.textContent = HONEST_HINT;
+      } else {
+        msg.className = 'chat-msg';
+        msg.textContent = BOT_REPLIES[(state.chatAsks - 1) % BOT_REPLIES.length];
+        if (state.chatAsks === 4) {
+          msg.textContent += ' (Ask once more if you truly want honesty.)';
+        }
+      }
+      el.chatLog.appendChild(msg);
+      el.chatLog.scrollTop = el.chatLog.scrollHeight;
+    });
+
+    // Holographic Hall Ticket tilt
+    el.holoCard.addEventListener('pointermove', (e) => {
+      if (REDUCED_MOTION) return;
+      const r = el.holoCard.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.holoCard.style.transform = `perspective(1100px) rotateY(${px * 18}deg) rotateX(${-py * 16}deg)`;
+      el.holoShimmer.style.setProperty('--holo-x', `${px * 44}%`);
+      el.holoShimmer.style.setProperty('--holo-y', `${py * 30}%`);
+    });
+    el.holoCard.addEventListener('pointerleave', () => {
+      el.holoCard.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+      el.holoShimmer.style.setProperty('--holo-x', '-18%');
+      el.holoShimmer.style.setProperty('--holo-y', '0%');
+    });
+
+    // Draggable 3D Admin Cube
+    let cubeDragging = false;
+    let cubeDragMoved = false;
+    let cubeStart = { x: 0, y: 0, rx: 0, ry: 0 };
+    function applyCubeRot() {
+      el.adminCube.style.transform = `rotateX(${state.cubeRot.x}deg) rotateY(${state.cubeRot.y}deg)`;
+    }
+    el.cubeStage.addEventListener('pointerdown', (e) => {
+      cubeDragging = true;
+      cubeDragMoved = false;
+      cubeStart = { x: e.clientX, y: e.clientY, rx: state.cubeRot.x, ry: state.cubeRot.y };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!cubeDragging) return;
+      const dx = e.clientX - cubeStart.x;
+      const dy = e.clientY - cubeStart.y;
+      if (Math.hypot(dx, dy) > 6) cubeDragMoved = true;
+      state.cubeRot.y = cubeStart.ry + dx * 0.7;
+      state.cubeRot.x = Math.max(-75, Math.min(75, cubeStart.rx - dy * 0.7));
+      applyCubeRot();
+    });
+    window.addEventListener('pointerup', () => { cubeDragging = false; });
+    el.cubeStage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { state.cubeRot.y -= 24; applyCubeRot(); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { state.cubeRot.y += 24; applyCubeRot(); e.preventDefault(); }
+      if (e.key === 'ArrowUp') { state.cubeRot.x = Math.min(75, state.cubeRot.x + 20); applyCubeRot(); e.preventDefault(); }
+      if (e.key === 'ArrowDown') { state.cubeRot.x = Math.max(-75, state.cubeRot.x - 20); applyCubeRot(); e.preventDefault(); }
+    });
+    document.querySelectorAll('.cube-face').forEach((face) => {
+      face.addEventListener('click', () => {
+        if (cubeDragMoved) return;
+        if (face.dataset.leaving) handleLyingTab(face.dataset.leaving);
+        else if (face.dataset.action === 'back') el.backBtn.click();
+        else if (face.dataset.action === 'home') el.homeBtn.click();
+      });
+    });
+
+    /* =========================================================================
+       12. FAKE PROGRESS BAR, SESSION TIMER & IDLE ROASTS
+       ========================================================================= */
+    let fakePct = 12;
+    let stallTicks = 0;
+    const LOADER_MSGS = [
+      'Synchronizing imaginary files...',
+      'Locating lost stamp pad...',
+      'Asking Alandi gate guard...',
+      'Verifying attendance near 75%...',
+      'Stalling at 99% as required...'
+    ];
+    setInterval(() => {
+      if (!state.bootDone || state.completed) return;
+      if (fakePct < 99) {
+        fakePct = Math.min(99, fakePct + 7);
+        el.fakeLoaderMsg.textContent = LOADER_MSGS[Math.floor((fakePct / 100) * (LOADER_MSGS.length - 1))];
+      } else {
+        stallTicks += 1;
+        el.fakeLoaderMsg.textContent = 'Stalling at 99% (restarting shortly)...';
+        if (stallTicks >= 5) {
+          fakePct = 8;
+          stallTicks = 0;
+        }
+      }
+      el.fakeLoaderPct.textContent = fakePct + '%';
+      el.fakeLoaderFill.style.width = fakePct + '%';
+    }, 650);
+
+    setInterval(() => {
+      if (!state.bootDone || state.completed) return;
+      // Show cookie banner shortly after boot if not yet dismissed
+      if (!state.activePopup && !state.cookieDismissed && Date.now() - state.startTime > 2600) {
+        maybeShowPopup();
+      }
+      // Fake session countdown resets itself
+      if (state.activePopup === 'session') {
+        state.sessionCountdown -= 1;
+        if (state.sessionCountdown <= 0) state.sessionCountdown = 30;
+        const tEl = document.getElementById('session-timer-val');
+        if (tEl) tEl.textContent = `00:${String(state.sessionCountdown).padStart(2, '0')}`;
+      }
+      // Idle roast check
+      const now = Date.now();
+      if (now - state.lastInteraction > 18000 && now - state.lastIdleRoastAt > 20000) {
+        state.lastIdleRoastAt = now;
+        speak('idle');
+      }
+    }, 1000);
+
+    /* =========================================================================
+       13. CURSOR TRAIL & 2D SPARK BURST OVERLAY
+       ========================================================================= */
+    const trailDots = [];
+    const trailCoords = [];
+    if (!REDUCED_MOTION) {
+      for (let i = 0; i < 8; i++) {
+        const d = document.createElement('div');
+        d.className = 'cursor-dot';
+        d.style.opacity = String((8 - i) * 0.055);
+        d.style.transform = 'translate3d(-100px,-100px,0) scale(' + (1 - i * 0.08) + ')';
+        el.trailPool.appendChild(d);
+        trailDots.push(d);
+        trailCoords.push({ x: -100, y: -100 });
+      }
+      let mouse = { x: -100, y: -100, active: false };
+      window.addEventListener('pointermove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      });
+      function animTrail() {
+        if (mouse.active) {
+          let tx = mouse.x, ty = mouse.y;
+          for (let i = 0; i < trailDots.length; i++) {
+            const p = trailCoords[i];
+            p.x += (tx - p.x) * 0.36;
+            p.y += (ty - p.y) * 0.36;
+            trailDots[i].style.transform = `translate3d(${p.x - 3.5}px, ${p.y - 3.5}px, 0) scale(${1 - i * 0.08})`;
+            tx = p.x;
+            ty = p.y;
+          }
+        }
+        requestAnimationFrame(animTrail);
+      }
+      requestAnimationFrame(animTrail);
+    }
+
+    function fireSparkBurst() {
+      const cv = el.sparkCanvas;
+      const ctx = cv.getContext('2d');
+      if (!ctx) return;
+      cv.width = window.innerWidth;
+      cv.height = window.innerHeight;
+      const cx = cv.width / 2;
+      const cy = cv.height * 0.44;
+      const sparks = [];
+      for (let i = 0; i < 90; i++) {
+        const ang = (Math.PI * 2 * i) / 90 + seeded(i) * 0.25;
+        const spd = 2.6 + seeded(i * 3) * 7.5;
+        sparks.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 2.2,
+          life: 1,
+          color: i % 2 === 0 ? '#22d3ee' : '#ff9933',
+          size: 2 + seeded(i * 5) * 3.2
+        });
+      }
+      let active = true;
+      function frame() {
+        if (!active) return;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        let alive = 0;
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          if (s.life <= 0) continue;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.14;
+          s.life -= 0.018;
+          ctx.globalAlpha = Math.max(0, s.life);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+          alive++;
+        }
+        ctx.globalAlpha = 1;
+        if (alive > 0) requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, cv.width, cv.height); active = false; }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* =========================================================================
+       14. THREE.JS INFINITE ADMINISTRATIVE CORRIDOR + 2D CANVAS FALLBACK
+       ========================================================================= */
+    function initFallbackCorridor() {
+      const cv = document.createElement('canvas');
+      cv.setAttribute('aria-hidden', 'true');
+      el.sceneWrap.appendChild(cv);
+      const ctx = cv.getContext('2d');
+      let w = 0, h = 0, rageLvl = 0;
+      let mx = 0, my = 0, zOffset = 0;
+      function resize() { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / Math.max(1, w) - 0.5) * 60;
+        my = (e.clientY / Math.max(1, h) - 0.5) * 35;
+      });
+      function draw() {
+        if (!REDUCED_MOTION) zOffset = (zOffset + 0.008) % 1;
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(0, 0, w, h);
+        const vpX = w * 0.5 - mx;
+        const vpY = h * 0.45 - my;
+        const accent = rageLvl > 0.6 ? 'rgba(244,63,94,' : (rageLvl > 0.3 ? 'rgba(255,153,51,' : 'rgba(34,211,238,');
+        const g = ctx.createRadialGradient(vpX, vpY, 10, vpX, vpY, Math.max(w, h) * 0.65);
+        g.addColorStop(0, accent + '0.20)');
+        g.addColorStop(1, 'rgba(5,8,17,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        ctx.lineWidth = 1.4;
+        for (let i = 0; i < 12; i++) {
+          const t = ((i / 12) + zOffset / 12) % 1;
+          const depth = Math.pow(t, 2.2);
+          const rw = w * (0.08 + depth * 1.15);
+          const rh = h * (0.08 + depth * 1.15);
+          ctx.strokeStyle = accent + (0.08 + depth * 0.28).toFixed(2) + ')';
+          ctx.strokeRect(vpX - rw / 2, vpY - rh / 2, rw, rh);
+        }
+        if (!REDUCED_MOTION) requestAnimationFrame(draw);
+      }
+      draw();
+      return { setView: () => {}, setRage: (r) => { rageLvl = r; }, burst: fireSparkBurst };
+    }
+
+    function initThreeCorridor() {
+      if (typeof window.THREE === 'undefined') return initFallbackCorridor();
+      const THREE = window.THREE;
+
+      const isSoftwareGl = (() => {
+        try {
+          const gl = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param) || '');
+          const lose = gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch (e) {
+          return true;
+        }
+      })();
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: !isSoftwareGl,
+          powerPreference: 'high-performance'
+        });
+      } catch (e) {
+        return initFallbackCorridor();
+      }
+
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      el.sceneWrap.appendChild(renderer.domElement);
+
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+      });
+
+      const scene = new THREE.Scene();
+      const fogColor = new THREE.Color(0x060a14);
+      scene.background = fogColor;
+      scene.fog = new THREE.FogExp2(0x060a14, 0.036);
+
+      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(0, 1.8, 9);
+
+      // Procedural Studio PMREM Environment Map for crisp metallic reflections
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x081020);
+        const makePanel = (color, pos, size) => {
+          const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(size[0], size[1]),
+            new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+          );
+          m.position.set(pos[0], pos[1], pos[2]);
+          m.lookAt(0, 0, 0);
+          envScene.add(m);
+        };
+        makePanel(0x67e8f9, [0, 8, 2], [14, 4]);
+        makePanel(0xffaa55, [-8, 3, -4], [6, 8]);
+        makePanel(0x38bdf8, [8, 2, 4], [6, 6]);
+        makePanel(0xe2e8f0, [0, -6, 0], [14, 10]);
+        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+      } catch (e) { /* keep lighting fallback */ }
+
+      // Three-Point Studio Lighting Rig
+      const hemi = new THREE.HemisphereLight(0x7dd3fc, 0x0f172a, 0.85);
+      scene.add(hemi);
+      const keyLight = new THREE.DirectionalLight(0xffe4b5, 1.35);
+      keyLight.position.set(6, 11, 8);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x22d3ee, 1.05);
+      rimLight.position.set(-7, 5, -10);
+      scene.add(rimLight);
+      const accentLight = new THREE.PointLight(0x22d3ee, 2.8, 32);
+      accentLight.position.set(0, 3.6, -4);
+      scene.add(accentLight);
+      const saffronLight = new THREE.PointLight(0xff9933, 1.8, 26);
+      saffronLight.position.set(-3.5, 2.2, -16);
+      scene.add(saffronLight);
+
+      // Procedural Textures (SRGBColorSpace + maxAnisotropy)
+      const maxAniso = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1;
+
+      function makeFloorTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const g = c.getContext('2d');
+        g.fillStyle = '#090f1d';
+        g.fillRect(0, 0, 256, 256);
+        g.strokeStyle = 'rgba(34,211,238,0.22)';
+        g.lineWidth = 2;
+        for (let i = 0; i <= 256; i += 64) {
+          g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
+          g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+        }
+        g.strokeStyle = 'rgba(255,153,51,0.12)';
+        g.strokeRect(32, 32, 192, 192);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 18);
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      function makeGlowTexture(hexA, hexB) {
+        const c = document.createElement('canvas');
+        c.width = 128; c.height = 128;
+        const g = c.getContext('2d');
+        const grd = g.createRadialGradient(64, 64, 2, 64, 64, 62);
+        grd.addColorStop(0, hexA);
+        grd.addColorStop(0.35, hexB);
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 128, 128);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function makeLabelTexture(title, sub, accentHex) {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 160;
+        const g = c.getContext('2d');
+        g.fillStyle = '#0b1428';
+        g.fillRect(0, 0, 256, 160);
+        g.strokeStyle = accentHex;
+        g.lineWidth = 6;
+        g.strokeRect(6, 6, 244, 148);
+        g.fillStyle = accentHex;
+        g.fillRect(20, 22, 216, 6);
+        g.fillStyle = '#f1f5f9';
+        g.font = 'bold 34px Sora, sans-serif';
+        g.textAlign = 'center';
+        g.fillText(title, 128, 86);
+        g.fillStyle = '#94a3b8';
+        g.font = '18px monospace';
+        g.fillText(sub, 128, 124);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      const cyanGlowTex = makeGlowTexture('rgba(103,232,249,0.9)', 'rgba(34,211,238,0.28)');
+      const saffronGlowTex = makeGlowTexture('rgba(255,190,120,0.85)', 'rgba(255,153,51,0.24)');
+
+      // Shared PBR materials
+      const ribMat = new THREE.MeshStandardMaterial({ color: 0x162238, metalness: 0.72, roughness: 0.34 });
+      const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.65, roughness: 0.52 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.94, roughness: 0.14 });
+      const doorBodyMat = new THREE.MeshStandardMaterial({ color: 0x132036, metalness: 0.35, roughness: 0.62 });
+      const cyanStripMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+      const saffronStripMat = new THREE.MeshBasicMaterial({ color: 0xff9933 });
+
+      // Floor plane
+      const floorGeo = new THREE.PlaneGeometry(16, 120);
+      const floorMat = new THREE.MeshStandardMaterial({
+        map: makeFloorTexture(),
+        metalness: 0.55,
+        roughness: 0.38
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.set(0, -1.6, -34);
+      scene.add(floor);
+
+      // Composite Multi-Part Props
+      const doorLabels = [['B-404', 'STAMPS'], ['REG-0', 'CHAI BREAK'], ['EXAM', 'ROOM 42'], ['FORMS', 'WINDOW 9'], ['ARCH', 'CIRCULARS'], ['DEMO', 'HALL TKT']];
+      function buildDoorGroup(idx) {
+        const g = new THREE.Group();
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.6, 0.24), ribMat);
+        g.add(frame);
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(1.72, 3.22, 0.14), doorBodyMat);
+        panel.position.z = 0.08;
+        g.add(panel);
+        const info = doorLabels[idx % doorLabels.length];
+        const plaque = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.18, 0.72),
+          new THREE.MeshBasicMaterial({ map: makeLabelTexture(info[0], info[1], idx % 2 === 0 ? '#22d3ee' : '#ff9933') })
+        );
+        plaque.position.set(0, 0.75, 0.165);
+        g.add(plaque);
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.34, 12), chromeMat);
+        handle.rotation.z = Math.PI / 2;
+        handle.position.set(0.54, -0.05, 0.21);
+        g.add(handle);
+        const transom = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.08), idx % 2 === 0 ? cyanStripMat : saffronStripMat);
+        transom.position.set(0, 1.82, 0.14);
+        g.add(transom);
+        return g;
+      }
+
+      function buildCabinetGroup(idx) {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.15, 0.95), darkSteelMat);
+        body.position.y = 1.075;
+        g.add(body);
+        for (let d = 0; d < 4; d++) {
+          const pullOut = seeded(idx * 5 + d) > 0.68 ? 0.22 : 0.04;
+          const drawer = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.42, 0.14), ribMat);
+          drawer.position.set(0, 0.36 + d * 0.48, 0.48 + pullOut);
+          g.add(drawer);
+          const grip = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.06), chromeMat);
+          grip.position.set(0, 0.36 + d * 0.48, 0.57 + pullOut);
+          g.add(grip);
+        }
+        return g;
+      }
+
+      function buildNoticeBoardGroup(idx) {
+        const g = new THREE.Group();
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.55, 0.14), ribMat);
+        g.add(frame);
+        const face = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.34, 1.32),
+          new THREE.MeshBasicMaterial({ map: makeLabelTexture('NOTICE', `CIR-0${(idx % 8) + 1}`, idx % 2 === 0 ? '#22d3ee' : '#ff9933') })
+        );
+        face.position.z = 0.085;
+        g.add(face);
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: idx % 2 === 0 ? cyanGlowTex : saffronGlowTex,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          transparent: true,
+          opacity: 0.45
+        }));
+        halo.scale.set(4.2, 2.8, 1);
+        halo.position.z = 0.15;
+        g.add(halo);
+        return g;
+      }
+
+      // Infinite repeating corridor bays
+      const BAY_COUNT = 8;
+      const BAY_LEN = 9.5;
+      const bays = [];
+      for (let i = 0; i < BAY_COUNT; i++) {
+        const bay = new THREE.Group();
+        bay.position.z = -i * BAY_LEN;
+
+        // Left & right architectural pillars + ceiling arch beam
+        const colL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 7.6, 0.72), ribMat);
+        colL.position.set(-6.4, 2.2, 0);
+        const colR = colL.clone();
+        colR.position.x = 6.4;
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.5, 0.75), ribMat);
+        beam.position.set(0, 5.9, 0);
+        const lightBar = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.1, 0.16), i % 2 === 0 ? cyanStripMat : saffronStripMat);
+        lightBar.position.set(0, 5.58, 0);
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: i % 2 === 0 ? cyanGlowTex : saffronGlowTex,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          transparent: true,
+          opacity: 0.48
+        }));
+        glow.scale.set(6.5, 3.2, 1);
+        glow.position.set(0, 5.4, 0);
+
+        bay.add(colL, colR, beam, lightBar, glow);
+
+        // Floating Door on alternating sides
+        const door = buildDoorGroup(i);
+        const side = i % 2 === 0 ? -1 : 1;
+        door.position.set(side * 4.5, 0.5 + seeded(i) * 1.1, -3.2);
+        door.rotation.y = -side * 0.65;
+        bay.add(door);
+
+        // Filing cabinet grounded on corridor floor opposite door
+        const cab = buildCabinetGroup(i);
+        cab.position.set(-side * 4.9, -1.6, -4.4);
+        cab.rotation.y = side * 0.45;
+        bay.add(cab);
+
+        // Glowing notice board on every second bay
+        if (i % 2 === 1) {
+          const board = buildNoticeBoardGroup(i);
+          board.position.set(-side * 4.8, 2.35, -1.4);
+          board.rotation.y = side * 0.85;
+          bay.add(board);
+        }
+
+        scene.add(bay);
+        bays.push({ group: bay, door, baseY: door.position.y, phase: i * 0.8 });
+      }
+
+      // Drifting Paperwork InstancedMesh
+      const PAPER_COUNT = 68;
+      const paperGeo = new THREE.PlaneGeometry(0.46, 0.62, 1, 2);
+      const posAttr = paperGeo.attributes.position;
+      for (let v = 0; v < posAttr.count; v++) {
+        const y = posAttr.getY(v);
+        posAttr.setZ(v, Math.sin(y * 4.0) * 0.05);
+      }
+      paperGeo.computeVertexNormals();
+      const paperMat = new THREE.MeshStandardMaterial({
+        color: 0xe2e8f0,
+        roughness: 0.78,
+        metalness: 0.05,
+        side: THREE.DoubleSide
+      });
+      const papers = new THREE.InstancedMesh(paperGeo, paperMat, PAPER_COUNT);
+      const paperData = [];
+      const dummy = new THREE.Object3D();
+      const tint = new THREE.Color();
+      for (let i = 0; i < PAPER_COUNT; i++) {
+        const d = {
+          x: (seeded(i * 3) - 0.5) * 11,
+          y: -0.8 + seeded(i * 7) * 6.2,
+          z: 6 - seeded(i * 11) * (BAY_COUNT * BAY_LEN),
+          rx: seeded(i * 13) * Math.PI,
+          ry: seeded(i * 17) * Math.PI,
+          rz: seeded(i * 19) * Math.PI,
+          vy: 0.12 + seeded(i * 23) * 0.16,
+          spin: 0.35 + seeded(i * 29) * 0.55
+        };
+        paperData.push(d);
+        dummy.position.set(d.x, d.y, d.z);
+        dummy.rotation.set(d.rx, d.ry, d.rz);
+        const sc = 0.85 + seeded(i * 31) * 0.3;
+        dummy.scale.set(sc, sc, sc);
+        dummy.updateMatrix();
+        papers.setMatrixAt(i, dummy.matrix);
+        tint.setHex(i % 5 === 0 ? 0xffd1a1 : (i % 4 === 0 ? 0xa5f3fc : 0xe2e8f0));
+        papers.setColorAt(i, tint);
+      }
+      papers.frustumCulled = false;
+      papers.computeBoundingSphere();
+      scene.add(papers);
+
+      // 3D Spark Burst Points (triggered on Hall Ticket success)
+      const BURST_N = 140;
+      const burstPos = new Float32Array(BURST_N * 3);
+      const burstVel = [];
+      const burstGeo = new THREE.BufferGeometry();
+      burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
+      const burstMat = new THREE.PointsMaterial({
+        size: 0.42,
+        map: cyanGlowTex,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const burstPoints = new THREE.Points(burstGeo, burstMat);
+      burstPoints.position.set(0, 1.5, -2);
+      scene.add(burstPoints);
+      let burstLife = 0;
+
+      function trigger3DBurst() {
+        burstLife = 1.0;
+        burstMat.opacity = 1.0;
+        for (let i = 0; i < BURST_N; i++) {
+          burstPos[i * 3] = 0;
+          burstPos[i * 3 + 1] = 0;
+          burstPos[i * 3 + 2] = 0;
+          const a = seeded(i * 3.1) * Math.PI * 2;
+          const e = (seeded(i * 7.3) - 0.5) * Math.PI;
+          const s = 3 + seeded(i * 11.7) * 9;
+          burstVel[i] = { x: Math.cos(a) * Math.cos(e) * s, y: Math.sin(e) * s + 1.5, z: Math.sin(a) * Math.cos(e) * s };
+        }
+        burstGeo.attributes.position.needsUpdate = true;
+      }
+
+      // Camera Presets per View (cinematic flights!)
+      const CAM_PRESETS = {
+        home:       { x: 0,    y: 1.85, z: 9.2,  lx: 0,    ly: 1.5, lz: -14, roll: 0 },
+        timetable:  { x: -1.9, y: 2.3,  z: 7.4,  lx: 0.8,  ly: 1.2, lz: -16, roll: -0.028 },
+        notices:    { x: 2.0,  y: 2.0,  z: 6.4,  lx: -0.9, ly: 1.7, lz: -18, roll: 0.03 },
+        hallticket: { x: 0,    y: 1.4,  z: 5.2,  lx: 0,    ly: 1.5, lz: -12, roll: 0 },
+        success:    { x: 0,    y: 2.6,  z: 10.6, lx: 0,    ly: 1.9, lz: -10, roll: 0 }
+      };
+
+      const targetCam = { ...CAM_PRESETS.home };
+      const curLook = new THREE.Vector3(0, 1.5, -14);
+      let mouseX = 0, mouseY = 0;
+      let rageValue = 0;
+      const colCalm = new THREE.Color(0x060a14);
+      const colFury = new THREE.Color(0x1b0812);
+      const accentCalm = new THREE.Color(0x22d3ee);
+      const accentSaffron = new THREE.Color(0xff9933);
+      const accentRed = new THREE.Color(0xf43f5e);
+      const tmpColor = new THREE.Color();
+
+      window.addEventListener('pointermove', (e) => {
+        mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let lastTime = performance.now();
+      let elapsed = 0;
+
+      function afterDraw(cb) {
+        const gl = renderer.getContext();
+        const sync = gl.fenceSync && gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        if (!sync) { setTimeout(cb, 85); return; }
+        gl.flush();
+        const poll = () => {
+          const st = gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (st === gl.UNSIGNALED) setTimeout(poll, 8);
+          else { gl.deleteSync(sync); setTimeout(cb, 80); }
+        };
+        setTimeout(poll, 8);
+      }
+
+      function animate() {
+        const now = performance.now();
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        elapsed += dt;
+
+        const damp = 1 - Math.exp(-3.4 * dt);
+        const speedMult = REDUCED_MOTION ? 0.15 : (1 + rageValue * 0.9);
+
+        // Move corridor bays seamlessly toward viewer
+        for (let i = 0; i < bays.length; i++) {
+          const b = bays[i];
+          b.group.position.z += dt * 3.1 * speedMult;
+          if (b.group.position.z > BAY_LEN) {
+            b.group.position.z -= BAY_COUNT * BAY_LEN;
+          }
+          b.door.position.y = b.baseY + Math.sin(elapsed * 1.15 + b.phase) * 0.18;
+        }
+
+        // Scroll floor texture in sync
+        if (floorMat.map) {
+          floorMat.map.offset.y -= dt * 0.24 * speedMult;
+        }
+
+        // Animate drifting paperwork
+        for (let i = 0; i < PAPER_COUNT; i++) {
+          const d = paperData[i];
+          d.z += dt * (2.6 + (i % 3) * 0.4) * speedMult;
+          if (d.z > 10) d.z -= BAY_COUNT * BAY_LEN;
+          dummy.position.set(
+            d.x + Math.sin(elapsed * 0.8 + i) * 0.25,
+            d.y + Math.sin(elapsed * d.vy * 4 + i) * 0.35,
+            d.z
+          );
+          dummy.rotation.set(
+            d.rx + elapsed * d.spin * 0.4,
+            d.ry + elapsed * d.spin * 0.35,
+            d.rz
+          );
+          dummy.updateMatrix();
+          papers.setMatrixAt(i, dummy.matrix);
+        }
+        papers.instanceMatrix.needsUpdate = true;
+
+        // Rage-reactive fog & light color grading
+        tmpColor.copy(colCalm).lerp(colFury, rageValue * 0.85);
+        scene.fog.color.lerp(tmpColor, damp);
+        scene.background.lerp(tmpColor, damp);
+        if (rageValue < 0.5) {
+          tmpColor.copy(accentCalm).lerp(accentSaffron, rageValue * 2);
+        } else {
+          tmpColor.copy(accentSaffron).lerp(accentRed, (rageValue - 0.5) * 2);
+        }
+        accentLight.color.lerp(tmpColor, damp);
+
+        // Update 3D burst particles
+        if (burstLife > 0) {
+          burstLife = Math.max(0, burstLife - dt * 0.75);
+          burstMat.opacity = burstLife;
+          for (let i = 0; i < BURST_N; i++) {
+            const v = burstVel[i];
+            burstPos[i * 3] += v.x * dt;
+            burstPos[i * 3 + 1] += v.y * dt;
+            burstPos[i * 3 + 2] += v.z * dt;
+            v.y -= 5.0 * dt;
+          }
+          burstGeo.attributes.position.needsUpdate = true;
+        }
+
+        // Camera flight + subtle mouse parallax
+        const px = REDUCED_MOTION ? 0 : mouseX * 0.85;
+        const py = REDUCED_MOTION ? 0 : -mouseY * 0.45;
+        camera.position.x += (targetCam.x + px - camera.position.x) * damp;
+        camera.position.y += (targetCam.y + py - camera.position.y) * damp;
+        camera.position.z += (targetCam.z - camera.position.z) * damp;
+        curLook.x += (targetCam.lx - curLook.x) * damp;
+        curLook.y += (targetCam.ly - curLook.y) * damp;
+        curLook.z += (targetCam.lz - curLook.z) * damp;
+        camera.lookAt(curLook);
+        camera.rotation.z += (targetCam.roll - camera.rotation.z) * damp;
+
+        renderer.render(scene, camera);
+        if (isSoftwareGl) afterDraw(animate);
+        else requestAnimationFrame(animate);
+      }
+
+      if (!isSoftwareGl && renderer.compile) {
+        try { renderer.compile(scene, camera); } catch (e) { /* noop */ }
+      }
+      animate();
+
+      return {
+        setView: (v) => {
+          const p = CAM_PRESETS[v] || CAM_PRESETS.home;
+          targetCam.x = p.x; targetCam.y = p.y; targetCam.z = p.z;
+          targetCam.lx = p.lx; targetCam.ly = p.ly; targetCam.lz = p.lz;
+          targetCam.roll = p.roll;
+        },
+        setRage: (r) => { rageValue = Math.max(0, Math.min(1, r)); },
+        burst: trigger3DBurst
+      };
+    }
+
+    /* =========================================================================
+       15. BOOTSTRAP
+       ========================================================================= */
+    buildFakeQR();
+    renderNotices();
+    updateRageUI();
+    refreshGatesUI();
+    setView('home', false);
+    sceneController = initThreeCorridor();
+    runBootSequence(false);
+  })();
+  </script>
+</body>
+</html>
